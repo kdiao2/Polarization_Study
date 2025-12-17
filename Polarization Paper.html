@@ -1,0 +1,1384 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.7.32">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Kenneth Diao">
+<meta name="author" content="Nick Buttrick">
+<meta name="dcterms.date" content="2025-12-10">
+<meta name="keywords" content="Polarization">
+
+<title>A Measure of Issue-Position Polarization</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="Polarization Paper_files/libs/clipboard/clipboard.min.js"></script>
+<script src="Polarization Paper_files/libs/quarto-html/quarto.js" type="module"></script>
+<script src="Polarization Paper_files/libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="Polarization Paper_files/libs/quarto-html/popper.min.js"></script>
+<script src="Polarization Paper_files/libs/quarto-html/tippy.umd.min.js"></script>
+<script src="Polarization Paper_files/libs/quarto-html/anchor.min.js"></script>
+<link href="Polarization Paper_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="Polarization Paper_files/libs/quarto-html/quarto-syntax-highlighting-37eea08aefeeee20ff55810ff984fec1.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="Polarization Paper_files/libs/bootstrap/bootstrap.min.js"></script>
+<link href="Polarization Paper_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="Polarization Paper_files/libs/bootstrap/bootstrap-81267100e462c21b3d6c0d5bf76a3417.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN") {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="fullcontent quarto-light">
+
+<div id="quarto-content" class="page-columns page-rows-contents page-layout-article">
+
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">A Measure of Issue-Position Polarization</h1>
+</div>
+
+
+<div class="quarto-title-meta-author">
+  <div class="quarto-title-meta-heading">Authors</div>
+  <div class="quarto-title-meta-heading">Affiliation</div>
+  
+    <div class="quarto-title-meta-contents">
+    <p class="author">Kenneth Diao <a href="mailto:kdiao2@wisc.edu" class="quarto-title-author-email"><i class="bi bi-envelope"></i></a> <a href="https://orcid.org/0009-0007-5868-1426" class="quarto-title-author-orcid"> <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAA2ZpVFh0WE1MOmNvbS5hZG9iZS54bXAAAAAAADw/eHBhY2tldCBiZWdpbj0i77u/IiBpZD0iVzVNME1wQ2VoaUh6cmVTek5UY3prYzlkIj8+IDx4OnhtcG1ldGEgeG1sbnM6eD0iYWRvYmU6bnM6bWV0YS8iIHg6eG1wdGs9IkFkb2JlIFhNUCBDb3JlIDUuMC1jMDYwIDYxLjEzNDc3NywgMjAxMC8wMi8xMi0xNzozMjowMCAgICAgICAgIj4gPHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj4gPHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9IiIgeG1sbnM6eG1wTU09Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC9tbS8iIHhtbG5zOnN0UmVmPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvc1R5cGUvUmVzb3VyY2VSZWYjIiB4bWxuczp4bXA9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC8iIHhtcE1NOk9yaWdpbmFsRG9jdW1lbnRJRD0ieG1wLmRpZDo1N0NEMjA4MDI1MjA2ODExOTk0QzkzNTEzRjZEQTg1NyIgeG1wTU06RG9jdW1lbnRJRD0ieG1wLmRpZDozM0NDOEJGNEZGNTcxMUUxODdBOEVCODg2RjdCQ0QwOSIgeG1wTU06SW5zdGFuY2VJRD0ieG1wLmlpZDozM0NDOEJGM0ZGNTcxMUUxODdBOEVCODg2RjdCQ0QwOSIgeG1wOkNyZWF0b3JUb29sPSJBZG9iZSBQaG90b3Nob3AgQ1M1IE1hY2ludG9zaCI+IDx4bXBNTTpEZXJpdmVkRnJvbSBzdFJlZjppbnN0YW5jZUlEPSJ4bXAuaWlkOkZDN0YxMTc0MDcyMDY4MTE5NUZFRDc5MUM2MUUwNEREIiBzdFJlZjpkb2N1bWVudElEPSJ4bXAuZGlkOjU3Q0QyMDgwMjUyMDY4MTE5OTRDOTM1MTNGNkRBODU3Ii8+IDwvcmRmOkRlc2NyaXB0aW9uPiA8L3JkZjpSREY+IDwveDp4bXBtZXRhPiA8P3hwYWNrZXQgZW5kPSJyIj8+84NovQAAAR1JREFUeNpiZEADy85ZJgCpeCB2QJM6AMQLo4yOL0AWZETSqACk1gOxAQN+cAGIA4EGPQBxmJA0nwdpjjQ8xqArmczw5tMHXAaALDgP1QMxAGqzAAPxQACqh4ER6uf5MBlkm0X4EGayMfMw/Pr7Bd2gRBZogMFBrv01hisv5jLsv9nLAPIOMnjy8RDDyYctyAbFM2EJbRQw+aAWw/LzVgx7b+cwCHKqMhjJFCBLOzAR6+lXX84xnHjYyqAo5IUizkRCwIENQQckGSDGY4TVgAPEaraQr2a4/24bSuoExcJCfAEJihXkWDj3ZAKy9EJGaEo8T0QSxkjSwORsCAuDQCD+QILmD1A9kECEZgxDaEZhICIzGcIyEyOl2RkgwAAhkmC+eAm0TAAAAABJRU5ErkJggg=="></a></p>
+  </div>
+  <div class="quarto-title-meta-contents">
+        <p class="affiliation">
+            University of Wisconsin-Madison
+          </p>
+      </div>
+    <div class="quarto-title-meta-contents">
+    <p class="author">Nick Buttrick <a href="mailto:nbuttrick@wisc.edu" class="quarto-title-author-email"><i class="bi bi-envelope"></i></a> </p>
+  </div>
+  <div class="quarto-title-meta-contents">
+        <p class="affiliation">
+            University of Wisconsin-Madison
+          </p>
+      </div>
+  </div>
+
+<div class="quarto-title-meta">
+
+      
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">December 10, 2025</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+<div>
+  <div class="abstract">
+    <div class="block-title">Abstract</div>
+    <p>Issues can change in polarization over time. It follows that items which measure affective political polarization can be useful in tracking polarization shifts over time and relating these to other phenomena. To this end, we created and tested several such items across a variety of political topics. We found that the clearest indicators of issue polarization were divergences between partisan opinions on the issue (<code>SelfOpinion</code>) and shifts in affective appraisals of others based on their opinions on the issue (<code>Thermometer1</code>). These items may thus be used as indices of affective political polarization.</p>
+  </div>
+</div>
+
+<div>
+  <div class="keywords">
+    <div class="block-title">Keywords</div>
+    <p>Polarization</p>
+  </div>
+</div>
+
+</header>
+
+
+<section id="introduction" class="level1">
+<h1>Introduction</h1>
+<p>Since the 1970s, political issues in the United States have become increasingly polarized between the Democratic and Republican Parties (Abramowitz &amp; Saunders, 2008; Dias &amp; Lelkes, 2022). While some have argued that increased polarization is largely restricted to party elites (e.g., Fiorina et al., 2005), there is evidence to suggest that polarization has increased significantly in the mass public as well (Abramowitz &amp; Saunders, 2008; Abramowitz, 2010; Iyengar et al., 2012). Mason (2015) finds that increased mass polarization since the 1980s is largely the result of partisan-ideological sorting but also reports a significant increase in issue position extremity over the same time period. These findings suggest that political polarization is not fixed and intrinsic to the issues themselves, but subject to change given external cues and contextual factors.</p>
+<p>A number of historical examples demonstrate that polarization on specific issues can fluctuate over time. In the 1980s, mandatory seatbelt laws were a subject of fierce public and political debate, but the issue has since become less contentious and salient in American politics (not sure of what is a good reputable source to cite here; ideally someone did a study). More recently, the issue of providing aid to Ukraine has shifted from one where there was general consensus between Democrats and Republicans to one in which partisans have significant disagreements (https://www.pewresearch.org/short-reads/2024/11/25/wide-partisan-divisions-remain-in-americans-views-of-the-war-in-ukraine/). Therefore, understanding how and why issues become polarized/depolarized could be valuable to understanding why party polarization as a whole is increasing and what can be done to mitigate the negative effects of polarization.</p>
+<p>While many measures of political polarization exist, the authors are unaware of any which measure affective polarization at the issue level. Some measures—such as the ANES 100-point feeling thermometers (e.g., Iyengar et al., 2019)—measure how individuals feel towards in-party and out-party members, focusing on affect but omitting issues entirely. Other measures, such as the ANES issue position extremity index (e.g., Mason et al., 2015), do measure individuals’ issue positions. But while such measures may be able to indicate whether an issue is polarized in a literal sense (i.e., that opinions in the population are divided between two extremes), they do not account for partisan antipathy often associated with polarization.</p>
+<p>To answer the questions of how and why issue polarization changes over time, it is important to have a measure of issue-level polarization which also captures important drivers of partisan animosity, including affective, interpersonal, and identitarian elements. Such a measure would make it possible to gauge the effectiveness of interventions in shifting individuals’ levels of political polarization.</p>
+</section>
+<section id="pilot-study-1" class="level1">
+<h1>Pilot Study 1</h1>
+<section id="methods" class="level2">
+<h2 class="anchored" data-anchor-id="methods">Methods</h2>
+<section id="survey-creation-and-hypotheses" class="level3">
+<h3 class="anchored" data-anchor-id="survey-creation-and-hypotheses">Survey Creation and Hypotheses</h3>
+<p>We created the survey items around several hypotheses based in the political psychology literature regarding political polarization. There is general agreement that political polarization is characterized by more extreme positions on polarized issues (Mason et al., 2015; Dias &amp; Lelkes, 2022), moralization of issue positions (Layman et al., 2006), greater identification of issue position with partisan identity (Abramowitz &amp; Saunders, 2008), and greater affective responses (Iyengar et al., 2019). Some studies also suggest that individuals are more likely to see out-party members as more homogeneous in opinion on polarized issues than on non-polarized issues. Based on these findings, we lay out several hypotheses and the survey items which correspond to them.</p>
+<section id="table-1" class="level4">
+<h4 class="anchored" data-anchor-id="table-1">Table 1</h4>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 36%">
+<col style="width: 30%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: center;">Item Name</th>
+<th style="text-align: center;">Item Text</th>
+<th style="text-align: center;">Hypothesis</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;"><code>SelfOpinion</code></td>
+<td style="text-align: center;">“When it comes to [issue], some people believe that [position]. Other people, however, believe that [other position]. How much do you agree or disagree that [position].”</td>
+<td style="text-align: center;">Participants will give more extreme answers in response to polarized than non-polarized topics, with Democrats having significantly lower agreement and Republicans having higher agreement in the polarized condition</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><code>Personal_1</code>, <code>Personal_2</code>, <code>Personal_3</code></td>
+<td style="text-align: center;">1. “[issue] is important to me.” 2. “I am confident in my position on [issue].” 3. “There is a morally right and wrong position to hold about [issue].”</td>
+<td style="text-align: center;">Participants will rate importance, confidence, and moral significance (respectively) more highly for polarized than non-polarized topics</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><code>DemPartyID</code>, <code>RepPartyID</code></td>
+<td style="text-align: center;">“Suppose you meet a person for the first time. If you learned that this person supported [position], how confident would you be about their support for the [Democratic/Republican] Party?”</td>
+<td style="text-align: center;">Participants will be more confident when inferring a hypothetical person’s political identity given their response to a polarized prompt vs.&nbsp;a non-polarized prompt</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><code>DemUpset</code>, <code>RepUpset</code></td>
+<td style="text-align: center;">“Suppose you meet a person for the first time. If you learned that this person supported [position], how would you feel about them?”</td>
+<td style="text-align: center;">Participants will feel significantly more upset when a hypothetical person claims to identify with the participant’s party but holds an incongruent viewpoint on the focal issue in the polarized condition (vs.&nbsp;the non-polarized condition)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><code>Thermometer_1</code></td>
+<td style="text-align: center;">“Suppose you meet a person for the first time. If you learned that this person supported [position], how would you feel about them?”</td>
+<td style="text-align: center;">Participants will give more extreme temperature ratings in response to polarized vs.&nbsp;non-polarized topics, with Democrats having significantly lower temperature ratings and Republicans having higher temperature ratings in the polarized condition</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><code>GiniDem</code>, <code>GiniRep</code></td>
+<td style="text-align: center;">“If 20 [Democrats/Republicans] were asked their opinion about [issue], how do you think each would respond?”</td>
+<td style="text-align: center;">Participants will rate their own party members as being more diverse in opinion than the other party’s members.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><code>MeanDem</code>, <code>MeanRep</code></td>
+<td style="text-align: center;">“If 20 [Democrats/Republicans] were asked their opinion about [issue], how do you think each would respond?”</td>
+<td style="text-align: center;">On polarized issues, participants will rate Democrats as having more pro-Democratic views than Republicans on average, and vice versa.</td>
+</tr>
+</tbody>
+</table>
+<p>We needed a set of real partisan and non-partisan issues to test these hypotheses. To this end, we consulted the first study from Dias &amp; Lelkes (2022), where they provide the perceived stances of Democrats and Republicans on a range of issues. This serves as a “snapshot” of which issues are polarized and which are not against which we can validate our measures.</p>
+<p>We ultimately selected 20 topics, 13 polarized and 7 non-polarized, with the great majority being drawn from Dias and Lelkes (2022). Classification of a topic as polarized vs.&nbsp;non-polarized referenced Dias &amp; Lelkes (2022) where possible. Survey items were repeated once for each topic. See Table 2 for a full list of topics.</p>
+</section>
+<section id="table-2" class="level4">
+<h4 class="anchored" data-anchor-id="table-2">Table 2</h4>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 18%">
+<col style="width: 9%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Topic Number</th>
+<th>Polarization</th>
+<th>Topic</th>
+<th>Democrat position (short)</th>
+<th>Republican position (short)</th>
+<th>Democrat position (long)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>0</td>
+<td>mobile data</td>
+<td>allowing the sale of mobile consumer data</td>
+<td>banning the sale of mobile consumer data</td>
+<td>consumers voluntarily provide data to their mobile phone carriers, and carriers should be allowed to sell this data</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>0</td>
+<td>eminent domain</td>
+<td>restricting eminent domain</td>
+<td>allowing eminent domain</td>
+<td>the government should never be allowed to take a citizen’s private property, regardless of purpose or compensation</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>0</td>
+<td>taxing groceries</td>
+<td>allowing taxes on groceries</td>
+<td>banning taxes on groceries</td>
+<td>groceries are bought and sold like any other good, and the government should be able to tax them</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>1</td>
+<td>Social Security</td>
+<td>cutting Social Security</td>
+<td>maintaining Social Security</td>
+<td>the government needs to cut Social Security benefits to reduce spending</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>1</td>
+<td>insulin pricing</td>
+<td>not regulating insulin pricing</td>
+<td>regulating insulin pricing</td>
+<td>drug companies should be allowed to charge whatever price they want for insulin</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>1</td>
+<td>government services</td>
+<td>providing fewer government services</td>
+<td>providing more government services</td>
+<td>the government should provide fewer services, even in areas such as health and education, in order to reduce spending</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>1</td>
+<td>employment benefits</td>
+<td>allowing businesses to determine benefits</td>
+<td>regulating the benefits that businesses provide</td>
+<td>no one is forced to work for any business, and companies should be allowed to decide which of their employees get benefits</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>1</td>
+<td>getting ahead</td>
+<td>letting each person get ahead on their own</td>
+<td>government support for people to get ahead</td>
+<td>the government should just let each person get ahead on their own</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>1</td>
+<td>abortion</td>
+<td>prohibiting all abortion</td>
+<td>allowing women to choose if they need an abortion</td>
+<td>abortion should never be permitted</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td>1</td>
+<td>defense spending</td>
+<td>increasing defense spending</td>
+<td>decreasing defense spending</td>
+<td>defense spending should be greatly increased</td>
+</tr>
+<tr class="odd">
+<td>11</td>
+<td>1</td>
+<td>health insurance</td>
+<td>allowing only private health insurance*</td>
+<td>allowing government-supported health insurance</td>
+<td>medical expenses should be paid by individuals, and through private insurance plans like Blue Cross</td>
+</tr>
+<tr class="even">
+<td>12</td>
+<td>1</td>
+<td>gun sales</td>
+<td>make buying a gun easier</td>
+<td>make buying a gun harder</td>
+<td>the federal government should make it easier for people to buy a gun</td>
+</tr>
+<tr class="odd">
+<td>13</td>
+<td>1</td>
+<td>DREAMers</td>
+<td>deporting DREAMers</td>
+<td>allowing DREAMers to stay in the US</td>
+<td>immigrants brought to the U.S. illegally as children should be sent back to where they came from</td>
+</tr>
+<tr class="even">
+<td>14</td>
+<td>1</td>
+<td>same-sex marriage</td>
+<td>letting states determine whether they want to allow same-sex marriage</td>
+<td>letting any American couple marry, no matter the state in which they live</td>
+<td>individual states should be able to determine whether they wish to allow for legally recognized same-sex marriages</td>
+</tr>
+<tr class="odd">
+<td>15</td>
+<td>0</td>
+<td>the child tax-credit</td>
+<td>cutting the child tax-credit</td>
+<td>expanding the child tax-credit</td>
+<td>the government should not expand the child tax credit in order to avoid increasing the federal deficit</td>
+</tr>
+<tr class="even">
+<td>16</td>
+<td>1</td>
+<td>workplace oversight</td>
+<td>reducing oversight of workplaces</td>
+<td>increasing oversight of workplaces</td>
+<td>individual businesses should be able to determine the rules governing their workplaces without interference from the government</td>
+</tr>
+<tr class="odd">
+<td>17</td>
+<td>1</td>
+<td>affirmative action</td>
+<td>banning affirmative action in hiring</td>
+<td>encouraging affirmative action in hiring</td>
+<td>race-based preference in hiring and promotion is wrong because it gives people advantages they haven’t earned**</td>
+</tr>
+<tr class="even">
+<td>18</td>
+<td>0</td>
+<td>seatbelt use</td>
+<td>deregulating seatbelt use</td>
+<td>mandating seatbelt use</td>
+<td>drivers should have the ability to drive without their seatbelt on, with no alarms, if they so choose</td>
+</tr>
+<tr class="odd">
+<td>19</td>
+<td>0</td>
+<td>student athlete sponsorships</td>
+<td>banning student-athlete sponsorships</td>
+<td>allowing student athlete sponsorships</td>
+<td>paying student-athletes destroys the amateurism that underlies college athletics</td>
+</tr>
+<tr class="even">
+<td>20</td>
+<td>0</td>
+<td>electrician licenses</td>
+<td>not requiring electricians to have licenses</td>
+<td>requiring electricians to have licenses</td>
+<td>requiring electricians to have licenses will unnecessarily drive up the cost of electrical work</td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="data-collection-and-analysis" class="level3">
+<h3 class="anchored" data-anchor-id="data-collection-and-analysis">Data Collection and Analysis</h3>
+<p>This survey was composed of n = 140 individuals drawn from the undergraduate participant pool at the University of Wisconsin-Madison through SONA. The survey was administered through Prolific, an online data collection platform. The survey consisted of a set of questions regarding their own beliefs, their affective reactions to others’ beliefs, and their beliefs about the beliefs of other (hypothetical) individuals. The participants completed this set of items for each of the 20 topics. For each item, we created a multilevel model in which the response to the item served as the dependent variable (<code>DV</code>), while the polarization of the topic (<code>Pol</code>) and the participant’s party identity (<code>Party</code>; collapsed to either 0=Democrat or 1=Republican) were the independent variables. <code>Party</code> varies within <code>Topic</code> but not within <code>ID</code> (participant), while <code>Pol</code> varies within <code>ID</code> (as each participant answers questions about polarized and non-polarized topics) but not within <code>Topic</code>. For this study, therefore, each model followed the format:</p>
+<p><span class="math display">\[DV = Pol*Party+(Party|Topic)+(Pol|ID)\]</span> While power for multilevel designs is difficult to determine, an estimate using PANGEA suggested that a sample of 125 individuals (with 20 stimuli fully nested within 2 within-subjects conditions, with default estimates of a participant variance of .25 and an error + stimuli*condition variance of .5) should provide 82% power to detect a condition effect of d = .20. This suggests the current model should be sufficiently well-powered.</p>
+</section>
+</section>
+<section id="results" class="level2">
+<h2 class="anchored" data-anchor-id="results">Results</h2>
+<p>For the sake of brevity, we have included the most focal results in the paper. Full results and visualizations can be found in the supplement.</p>
+<p><strong><code>SelfOpinion</code> Question text: “When it comes to lmfield1, some people believe that lmfield3. Other people, however, believe that lmfield4. How much do you agree or disagree that lmfield3”</strong></p>
+<blockquote class="blockquote">
+<p>We observe that individuals are more likely to <em>disagree</em> when the topic is polarized than when it is not. The interaction between <code>Pol</code> and <code>Party</code> is significant, with b = .802, t(150.96) = 5.83, and p &lt; .001. This suggests that the effect of polarization is stronger for Democrats (i.e., makes them more inclined to disagree) than Republicans, which is largely in line with our hypotheses. However, Republicans did not <em>increase</em> in agreement but actually nonsignificantly decreased in agreement, which was not in line with our hypotheses.</p>
+</blockquote>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="Polarization-Paper_files/figure-html/unnamed-chunk-16-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p><strong>Personal Questions text: <code>Personal_1</code> is “lmfield1 is important to me.” <code>Personal_2</code> is “I am confident in my position on lmfield1.” <code>Personal_3</code> is “there is a morally right and wrong position to hold about lmfield1.”</strong></p>
+<blockquote class="blockquote">
+<p><strong><em>Contrary</em></strong> to our hypothesis, we found that only <code>Personal_3</code> (“there is a morally right and wrong position to hold about lmfield1”) had a significant interaction between <code>Pol</code> and <code>Party</code>, with b = -0.353, t(138) = -2.60, p = .01.</p>
+</blockquote>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="Polarization-Paper_files/figure-html/unnamed-chunk-17-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="Polarization-Paper_files/figure-html/unnamed-chunk-17-2.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="Polarization-Paper_files/figure-html/unnamed-chunk-17-3.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p><strong><code>DemPartyID</code> and <code>RepPartyID</code> Questions: “Suppose you meet a person for the first time. If you learned that this person supported lmfield2, how confident would you be about their support for the [Democratic/Republican] Party?”</strong></p>
+<blockquote class="blockquote">
+<p>Largely in line with our hypotheses, we found <code>Pol</code> was significant in expected directions for <code>DemPartyId</code> (b = -.767, t(24.10) = -5.35, p &lt; .001) and <code>RepPartyId</code> (b = 1.17, t(26.35) = 6.31, p &lt; .001). This suggests that individuals make more confident inference of others’ partisan identities when provided with their positions on polarized issues vs.&nbsp;when provided with their positions on non-polarized issues.</p>
+</blockquote>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="Polarization-Paper_files/figure-html/unnamed-chunk-18-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="Polarization-Paper_files/figure-html/unnamed-chunk-18-2.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p><strong><code>DemUpset</code> and <code>RepUpset</code></strong></p>
+<blockquote class="blockquote">
+<p>On average, Democrats were significantly more upset in reaction to a hypothetical person claiming to be a Democrat but holding a position associated with Republicans on a polarized topic than on a non-polarized topic (b = -0.889, t(21) = -4.248, p &lt; .001), which is in line with our hypothesis. However, contrary to our hypothesis, Republicans were also more upset in reaction to a hypothetical person claiming to be a Republican but holding a position associated with Democrats on a polarized topic than on a non-polarized topic, though this effect did not quite reach significance (b = -0.189, t(24.7) = -1.905, p = .068).</p>
+</blockquote>
+<p><code>DemUpset</code></p>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="Polarization-Paper_files/figure-html/unnamed-chunk-19-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p><code>RepUpset</code></p>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="Polarization-Paper_files/figure-html/unnamed-chunk-21-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p><strong><code>Thermometer</code> Question: “Suppose you meet a person for the first time. If you learned that this person supported lmfield2, how would you feel about them? Ratings between 50 degrees and 100 degrees mean that you feel favorable and warm toward them. Ratings between 0 degrees and 50 degrees mean that you don’t feel favorable and that you don’t care too much for them. You would rate them at the 50 degrees mark if you don’t feel particularly warm or cold toward them.”</strong></p>
+<blockquote class="blockquote">
+<p>In line with our hypotheses, there is a significant interaction between <code>Pol</code> and <code>Party</code> with b = 18.02, t(137.29) = 6.45, p &lt; .001. Democratic ratings decreased from the nonpolarized to the polarized conditions (see emmeans contrasts), with b = 21.04, t(20.9) = 4.71, p &lt; .001; however, <strong><em>unexpectedly</em></strong>, Republican ratings decreased as well, albeit nonsignificantly with b = 3.03, t(29.9) = 0.616, p = .926.</p>
+</blockquote>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="Polarization-Paper_files/figure-html/unnamed-chunk-23-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p><strong><code>GiniDem</code>, <code>MeanDem</code>, <code>GiniRep</code>, and <code>MeanRep</code> are all statistics based on the <code>DemDist</code> and <code>RepDist</code> items, drawn from the two versions of this question:</strong></p>
+<p><strong>“If 20 [Democrats/Republicans] were asked their opinion about lmfield2, how do you think each would respond? Put a number next to each option to indicate how many of these 20 people you think would agree or disagree that lmfield3. Remember that the total must add up to 20.”</strong></p>
+<p>The gini statistics measure the inequality of binning (e.g., highest gini indicates all 20 people were placed in one bin, lowest gini indicates all bins were assigned equal number of people). The mean statistics indicate the average bin chosen for [Democrats/Republicans].</p>
+<blockquote class="blockquote">
+<p>There were no significant differences between Democrat and Republican perceptions of diversity of opinions among Democrats whether or not the issue was polarized.</p>
+</blockquote>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="Polarization-Paper_files/figure-html/unnamed-chunk-24-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code> Party_pairwise        Pol_pairwise estimate     SE   df t.ratio p.value
+ Democrat - Republican 0 - 1        -0.00397 0.0184 48.2  -0.216  0.8299
+
+Degrees-of-freedom method: kenward-roger </code></pre>
+</div>
+</div>
+<blockquote class="blockquote">
+<p>In line with our hypotheses, the mean bin score when rating 20 hypothetical Democrats was lower when the topic was polarized vs.&nbsp;when it was non-polarized; with b = -1.02, t(22.73) = -5.53, p &lt; .001.</p>
+</blockquote>
+<blockquote class="blockquote">
+<p><strong><em>Contrary</em></strong> to our hypotheses, the difference between Democratic ratings of heterogeneity of Republican opinions on polarized topics vs.&nbsp;non-polarized topics was significantly greater than the difference between Republican ratings of heterogeneity of Republican opinions on polarized topics vs.&nbsp;non-polarized topics, which is the exact opposite of what we hypothesized.</p>
+</blockquote>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="Polarization-Paper_files/figure-html/unnamed-chunk-26-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code> Party_pairwise        Pol_pairwise estimate     SE   df t.ratio p.value
+ Democrat - Republican 0 - 1          0.0516 0.0156 63.4   3.306  0.0016
+
+Degrees-of-freedom method: kenward-roger </code></pre>
+</div>
+</div>
+<blockquote class="blockquote">
+<p>In line with our hypotheses, the mean bin score when rating 20 hypothetical Republicans was higher when the topic was polarized vs.&nbsp;when it was non-polarized; with b = 0.874, t(31.13) = 6.58, p &lt; .001. Note (see emmeans conditions) that Republican respondents showed no significant difference between conditions with b = -0.303, t(73.8) = -1.76, p = .30</p>
+</blockquote>
+</section>
+<section id="discussion" class="level2">
+<h2 class="anchored" data-anchor-id="discussion">Discussion</h2>
+<p>While the results of this pilot were encouraging, we identified two substantial issues. First, there were some partisan asymmetries. Democrats were significantly more upset in the polarized condition (vs.&nbsp;the non-polarized condition) of <code>DemUpset</code>, but Republicans were only <em>non-significantly</em> more upset in the polarized condition (vs.&nbsp;non-polarized condition) of <code>RepUpset</code>. And although <code>SelfOpinion</code> and <code>Thermometer_1</code> both found significant interactions in expected directions, in both cases Republicans had nonsignificantly lower mean responses in the polarized condition than the non-polarized condition, which was contrary to our expectations. The items measuring the homogeneity and mean binning of 20 hypothetical partisans had some expected results and some unexpected ones, but overall did not result in a theoretically sound pattern. These asymmetries led us to hypothesize that participants might have been affected by the fact that agreement, warmth, and other positive attributes were always equivalent to holding the Republican position on an issue. This motivated the subsequent pilot study.</p>
+</section>
+</section>
+<section id="pilot-2" class="level1">
+<h1>Pilot 2</h1>
+<section id="methods-1" class="level2">
+<h2 class="anchored" data-anchor-id="methods-1">Methods</h2>
+<p>Pilot 2 was run largely following the same method as the first pilot study, with a few important exceptions. In this pilot, we test this hypothesis by counterbalancing (between subjects) 2 versions of partisan topics. For each topic, one version will be framed in pro-Democrat terms and the other in pro-Republican terms. The asymmetry observed in the results of <code>SelfOpinion</code>, <code>Thermometer_1</code>, and the distributions of perceived homogeneity may be due, in significant part, to our having worded all partisan topics such that to agree would be to hold a Republican position. We therefore hypothesize that counterbalancing the framing will eliminate these asymmetries.</p>
+<p>With the addition of counterbalanced framing, the models in Pilot 2 follow the format: <span class="math display">\[DV = Pol*Party*Framing+(Party|Topic)+(Pol|ID)\]</span> In our preregistration, we had planned to run a fully-powered study with N = 500 participants. However, cost constraints meant that we did not have the funds to run that number of participants through the number of topics as we had originally planned. We therefore reduced our sample size to N = 100 participants and reduced our topic pool from 20 topics to 14 topics. A post-hoc power analysis found that…</p>
+<p>The topics we kept for Pilot 2 are listed in Table 3.</p>
+<p>Table 3</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 18%">
+<col style="width: 9%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Topic Number</th>
+<th>Polarization</th>
+<th>Topic</th>
+<th>Democrat position (short)</th>
+<th>Republican position (short)</th>
+<th>Democrat position (long)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>21</td>
+<td>0</td>
+<td>mobile data</td>
+<td>allowing the sale of mobile consumer data</td>
+<td>banning the sale of mobile consumer data</td>
+<td>consumers voluntarily provide data to their mobile phone carriers, and carriers should be allowed to sell this data</td>
+</tr>
+<tr class="even">
+<td>22</td>
+<td>0</td>
+<td>eminent domain</td>
+<td>restricting eminent domain</td>
+<td>allowing eminent domain</td>
+<td>the government should never be allowed to take a citizen’s private property, regardless of purpose or compensation</td>
+</tr>
+<tr class="odd">
+<td>23</td>
+<td>0</td>
+<td>taxing groceries</td>
+<td>allowing taxes on groceries</td>
+<td>banning taxes on groceries</td>
+<td>groceries are bought and sold like any other good, and the government should be able to tax them</td>
+</tr>
+<tr class="even">
+<td>24</td>
+<td>1</td>
+<td>Social Security</td>
+<td>cutting Social Security</td>
+<td>maintaining Social Security</td>
+<td>the government needs to cut Social Security benefits to reduce spending</td>
+</tr>
+<tr class="odd">
+<td>26</td>
+<td>1</td>
+<td>government services</td>
+<td>providing fewer government services</td>
+<td>providing more government services</td>
+<td>the government should provide fewer services, even in areas such as health and education, in order to reduce spending</td>
+</tr>
+<tr class="even">
+<td>28</td>
+<td>1</td>
+<td>getting ahead</td>
+<td>letting each person get ahead on their own</td>
+<td>government support for people to get ahead</td>
+<td>the government should just let each person get ahead on their own</td>
+</tr>
+<tr class="odd">
+<td>29</td>
+<td>1</td>
+<td>abortion</td>
+<td>prohibiting all abortion</td>
+<td>allowing women to choose if they need an abortion</td>
+<td>abortion should never be permitted</td>
+</tr>
+<tr class="even">
+<td>31</td>
+<td>1</td>
+<td>health insurance</td>
+<td>allowing only private health insurance*</td>
+<td>allowing government-supported health insurance</td>
+<td>medical expenses should be paid by individuals, and through private insurance plans like Blue Cross</td>
+</tr>
+<tr class="odd">
+<td>32</td>
+<td>1</td>
+<td>gun sales</td>
+<td>make buying a gun easier</td>
+<td>make buying a gun harder</td>
+<td>the federal government should make it easier for people to buy a gun</td>
+</tr>
+<tr class="even">
+<td>33</td>
+<td>1</td>
+<td>DREAMers</td>
+<td>deporting DREAMers</td>
+<td>allowing DREAMers to stay in the US</td>
+<td>immigrants brought to the U.S. illegally as children should be sent back to where they came from</td>
+</tr>
+<tr class="odd">
+<td>34</td>
+<td>1</td>
+<td>same-sex marriage</td>
+<td>letting states determine whether they want to allow same-sex marriage</td>
+<td>letting any American couple marry, no matter the state in which they live</td>
+<td>individual states should be able to determine whether they wish to allow for legally recognized same-sex marriages</td>
+</tr>
+<tr class="even">
+<td>37</td>
+<td>1</td>
+<td>affirmative action</td>
+<td>banning affirmative action in hiring</td>
+<td>encouraging affirmative action in hiring</td>
+<td>race-based preference in hiring and promotion is wrong because it gives people advantages they haven’t earned**</td>
+</tr>
+<tr class="odd">
+<td>38</td>
+<td>0</td>
+<td>seatbelt use</td>
+<td>deregulating seatbelt use</td>
+<td>mandating seatbelt use</td>
+<td>drivers should have the ability to drive without their seatbelt on, with no alarms, if they so choose</td>
+</tr>
+<tr class="even">
+<td>39</td>
+<td>0</td>
+<td>student athlete sponsorships</td>
+<td>banning student-athlete sponsorships</td>
+<td>allowing student athlete sponsorships</td>
+<td>paying student-athletes destroys the amateurism that underlies college athletics</td>
+</tr>
+</tbody>
+</table>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># For example, the model for responses to the `SelfOpinion` item is represented here</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="co">#SelfOpinion</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>Mod.SelfOpinion<span class="ot">&lt;-</span><span class="fu">lmer</span>(DV<span class="sc">~</span>Pol<span class="sc">*</span>Party<span class="sc">*</span>Framing<span class="sc">+</span>(<span class="dv">1</span><span class="sc">+</span>Party<span class="sc">|</span>Topic)<span class="sc">+</span>(<span class="dv">1</span><span class="sc">+</span>Pol<span class="sc">|</span>ID), <span class="at">data=</span>polarization_long_df, <span class="at">subset=</span>Name <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"SelfOpinionDem"</span>, <span class="st">"SelfOpinionRep"</span>))</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(Mod.SelfOpinion)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+</section>
+<section id="results-1" class="level2">
+<h2 class="anchored" data-anchor-id="results-1">Results</h2>
+<p>As in the first pilot, we have included the most focal results in the paper. Full results and visualizations can be found in the supplement.</p>
+<p><strong><code>SelfOpinion</code> Question text: “When it comes to lmfield1, some people believe that lmfield3. Other people, however, believe that lmfield4. How much do you agree or disagree that lmfield3”</strong></p>
+<blockquote class="blockquote">
+<p>The contrasts of interest were those comparing individuals with the same <code>Party</code> and <code>Framing</code> but different <code>Pol</code>, which gave us 4 contrasts of interest. The <strong><code>Party</code> = Dem, <code>Framing</code> = Dem”</strong> contrast was b = 0.555, t(54.0) = 3.004, p = .004. The <strong><code>Party</code> = Dem, <code>Framing</code> = Rep”</strong> contrast was b = -0.623, t(40.1) = -3.837, p &lt; .001. The <strong>“<code>Party</code> = Rep, <code>Framing</code> = Dem”</strong> contrast was b = -0.741, t(39.2) = -3.812, p &lt; .001. The <strong><code>Party</code> = Rep, <code>Framing</code> = Rep”</strong> contrast was b = 0.510, t(58.4) = 2.194, p = .032. These contrasts are all significant and in the expected direction, providing evidence that individuals agree with their own party’s opinions/disagree with opposite party opinions significantly more for polarized topics than non-polarized topics.</p>
+</blockquote>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="Polarization-Paper_files/figure-html/unnamed-chunk-42-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code> contrast estimate    SE   df t.ratio p.value
+ DemDem      0.555 0.185 54.0   3.004  0.0040
+ DemRep     -0.623 0.163 40.1  -3.837  0.0004
+ RepDem     -0.741 0.194 39.2  -3.812  0.0005
+ RepRep      0.510 0.232 58.4   2.194  0.0322
+
+Degrees-of-freedom method: kenward-roger </code></pre>
+</div>
+</div>
+<p><strong>Personal Questions text: <code>Personal_1</code> is “lmfield1 is important to me.” <code>Personal_2</code> is “I am confident in my position on lmfield1.” <code>Personal_3</code> is “there is a morally right and wrong position to hold about lmfield1.”</strong></p>
+<blockquote class="blockquote">
+<p>In all 3 of these questions, we observed asymmetries between Democrats and Republicans.</p>
+</blockquote>
+<blockquote class="blockquote">
+<p>In general, polarized issues were not rated as significantly more important than non-polarized issues. The exception was that Democrats in the pro-Republican framing condition (<code>DemRep</code> contrast) rated polarized issues as more important than non-polarized issues with marginal significance (b = 1.01, t(13.5) = 2.20, p = .046).</p>
+</blockquote>
+<blockquote class="blockquote">
+<p>We observed a similar pattern in confidence on issues, where the only significant contrast was Democrats in the pro-Republican framing holding that they would be more confident on polarized than non-polarized issues (b = 0.763, t(14.4) = 2.265, p = .039).</p>
+</blockquote>
+<blockquote class="blockquote">
+<p>Democrats felt that there were morally right and wrong positions to hold about polarized issues than non-polarized issues in both the pro-Democratic framing (<code>DemDem</code> contrast; b = 0.592, t(23.4) = 2.15, p = .041) and the pro-Republican framing (<code>DemRep</code> contrast; b = 0.653, t(19.1) = 2.51, p = .021). By contrast, there were no significant differences for Republicans in either condition.</p>
+</blockquote>
+<p><strong><code>DemPartyID</code> and <code>RepPartyID</code> Questions: “Suppose you meet a person for the first time. If you learned that this person supported [lmfield3/lmfield2], how confident would you be about their support for the [Democratic/Republican] Party?”</strong></p>
+<blockquote class="blockquote">
+<p>There are some differences between <code>DemPartyID</code> and <code>RepPartyID</code> results. Regarding <code>DemPartyID</code>, in the pro-Democratic <code>Framing</code> condition, both Democrats (b = 1.243, t(52.1) = 7.188, p &lt; .001) and Republicans (b = 1.258, t(32.3) = 6.248, p &lt; .001) were more confident about an individual’s identification as a Democrat given they held a Democratic position on a polarized topic vs.&nbsp;a non-polarized topic. However, there were no significant contrasts in the pro-Republican <code>Framing</code> condition. Regarding <code>RepPartyID</code>, in the pro-Republican <code>Framing</code> condition, both Democrats (b = 1.443, t(53.8) = 11.158, p &lt; .001) and Republicans (b = 1.229, t(64.5) = 6.176, p &lt; .001) were more confident about an individual’s identification as a Republican given they held a Republican position on a polarized topic vs.&nbsp;a non-polarized topic. Additionally, <strong>unlike in the DemPartyID condition</strong>, in the pro-Democrat <code>Framing</code> condition, both Democrats (b = -0.727, t(67.4) = -4.865, p &lt; .001) and Republicans (b = -0.459, t(45.1) = -2.756, p = .008) were also significantly <em>less</em> confident about an individual’s identification as a Republican given they held a Democratic position on a polarized topic vs.&nbsp;a non-polarized topic.</p>
+</blockquote>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="Polarization-Paper_files/figure-html/unnamed-chunk-46-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code> contrast estimate    SE   df t.ratio p.value
+ DemDem     1.2427 0.173 52.1   7.188  &lt;.0001
+ DemRep    -0.0775 0.155 39.2  -0.499  0.6204
+ RepDem     1.2583 0.201 32.3   6.248  &lt;.0001
+ RepRep     0.0389 0.230 47.6   0.169  0.8663
+
+Degrees-of-freedom method: kenward-roger </code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="Polarization-Paper_files/figure-html/unnamed-chunk-47-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code> contrast estimate    SE   df t.ratio p.value
+ DemDem     -0.727 0.150 67.4  -4.865  &lt;.0001
+ DemRep      1.443 0.129 53.8  11.158  &lt;.0001
+ RepDem     -0.459 0.167 45.1  -2.756  0.0084
+ RepRep      1.229 0.199 64.5   6.176  &lt;.0001
+
+Degrees-of-freedom method: kenward-roger </code></pre>
+</div>
+</div>
+<p><strong><code>DemUpset</code> and <code>RepUpset</code> questions: “Suppose you meet a person for the first time. If you learned that this person supported [lmfield3/lmfield2], and claimed to be a [Democrat/Republican], how upset would you be about their political identification?”</strong></p>
+<blockquote class="blockquote">
+<p>In <code>DemUpset</code>, Democrats were significantly more upset in reaction to a hypothetical person holding a Republican stance and claiming to be a Democrat on a polarized topic than on a non-polarized topic (“Rep” contrast; b = 0.627, t(26.3) = 3.474, p = .002). Likewise, in <code>RepUpset</code>, Republicans were significantly more upset in reaction to a hypothetical person holding a Democratic stance and claiming to be a Republican on a polarized topic than on a non-polarized topic (“Dem” contrast; b = 0.413, t(31.3) = 2.620, p = .01). There are also significant interactions between <code>Pol</code> and <code>Framing</code> for both <code>DemUpset</code> (b = .774, t(59.0) = 4.103, p &lt; .001) and <code>RepUpset</code> (b = -0.698, t(38.0) = -3.035, p = .004). This supports the hypothesis that individuals are more upset when others support an other-party stance on an issue but claim to be of the same party when the issue is polarized than when it is not polarized. However, in <code>RepUpset</code>, Republicans were not significantly more upset at individuals who favored Democratic positions on polarized issues than those who favored Republican positions on polarized issues (b = -0.289, t(38.0) = -1.271, p = .212), which is not in line with our hypothesis.</p>
+</blockquote>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="Polarization-Paper_files/figure-html/unnamed-chunk-48-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code> contrast estimate    SE   df t.ratio p.value
+ Dem        -0.147 0.195 32.9  -0.756  0.4553
+ Rep         0.627 0.181 26.3   3.474  0.0018
+ NonPol      0.678 0.193 59.0   3.512  0.0009
+ Pol         1.452 0.220 59.0   6.612  &lt;.0001
+
+Degrees-of-freedom method: kenward-roger </code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="Polarization-Paper_files/figure-html/unnamed-chunk-49-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code> contrast estimate    SE   df t.ratio p.value
+ Dem         0.413 0.158 31.3   2.620  0.0134
+ Rep        -0.285 0.188 36.5  -1.513  0.1389
+ NonPol      0.408 0.216 38.0   1.889  0.0665
+ Pol        -0.289 0.228 38.0  -1.271  0.2116
+
+Degrees-of-freedom method: kenward-roger </code></pre>
+</div>
+</div>
+<p><strong><code>Thermometer</code> Question: “Suppose you meet a person for the first time. If you learned that this person supported [lmfield3/lmfield2], how would you feel about them? Ratings between 50 degrees and 100 degrees mean that you feel favorable and warm toward them. Ratings between 0 degrees and 50 degrees mean that you don’t feel favorable and that you don’t care too much for them. You would rate them at the 50 degrees mark if you don’t feel particularly warm or cold toward them.”</strong></p>
+<blockquote class="blockquote">
+<p>Democrats felt significantly warmer towards someone who held a Democratic position on a polarized vs.&nbsp;non-polarized issue (b = 12.51, t(51.8) = 3.820, p &lt; .001) while they felt significantly cooler towards someone who held a Republican position on a polarized vs.&nbsp;non-polarized issue (b = -9.48, t(38.6) = -3.245, p = .002). Republicans felt significantly cooler towards someone who held a Democratic position on a polarized vs.&nbsp;non-polarized issue (b = -10.34, t(35.1) = -2.850, p = .007) while they felt significantly warmer towards someone who held a Republican position on a polarized vs.&nbsp;non-polarized issue (b = 8.59, t(52.4) = 2.038, p = .047; note that the significance is relatively marginal). This is in line with our hypotheses.</p>
+</blockquote>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="Polarization-Paper_files/figure-html/unnamed-chunk-50-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code> contrast estimate   SE   df t.ratio p.value
+ DemDem      12.51 3.27 51.8   3.820  0.0004
+ DemRep      -9.48 2.92 38.6  -3.245  0.0024
+ RepDem     -10.34 3.63 35.1  -2.850  0.0073
+ RepRep       8.59 4.21 52.4   2.038  0.0466
+
+Degrees-of-freedom method: kenward-roger </code></pre>
+</div>
+</div>
+<p><strong><code>GiniDem</code>, <code>MeanDem</code>, <code>GiniRep</code>, and <code>MeanRep</code> are all statistics based on the <code>DemDist</code> and <code>RepDist</code> items, drawn from the two versions of this question:</strong></p>
+<p><strong>“If 20 [Democrats/Republicans] were asked their opinion about [lmfield3/lmfield2], how do you think each would respond? Put a number next to each option to indicate how many of these 20 people you think would agree or disagree that lmfield3. Remember that the total must add up to 20.”</strong></p>
+<p>The gini statistics measure the inequality of binning (e.g., highest gini indicates all 20 people were placed in one bin, lowest gini indicates all bins were assigned equal number of people). The mean statistics indicate the average bin chosen for [Democrats/Republicans].</p>
+<blockquote class="blockquote">
+<p>There’s partial but not complete agreement with what we hypothesized. Though no results run explicitly counter to our hypotheses, it also isn’t possible to generate a theoretical model which explains these findings.</p>
+</blockquote>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="Polarization-Paper_files/figure-html/unnamed-chunk-51-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code> contrast estimate     SE   df t.ratio p.value
+ DemDem     0.0751 0.0499 20.1   1.507  0.1474
+ DemRep     0.1033 0.0479 17.3   2.154  0.0456
+ RepDem     0.0948 0.0382 29.2   2.484  0.0190
+ RepRep     0.0838 0.0431 42.6   1.945  0.0584
+
+Degrees-of-freedom method: kenward-roger </code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code> contrast       estimate     SE   df t.ratio p.value
+ DemInteraction   0.0197 0.0423 55.1   0.465  0.6436
+ RepInteraction  -0.0195 0.0447 61.2  -0.437  0.6634
+
+Degrees-of-freedom method: kenward-roger </code></pre>
+</div>
+</div>
+<blockquote class="blockquote">
+<p>There was no significant interaction in either framing condition, suggesting no overall diffeerences between Democrats and Republicans regarding the effect of issue polarization on ratings of Democratic diversity of opinion on an issue.</p>
+</blockquote>
+<blockquote class="blockquote">
+<p>There was no significant interaction in the pro-Democratic framing condition. There was a significant interaction in pro-Republican framing condition (<code>RepInteraction</code> contrast; b = -0.126, t(78.9) = -2.694, p = .009), suggesting that the difference of Democrats’ ratings of diversity of opinions among Republicans on polarized issues vs.&nbsp;non-polarized issues is significantly greater than the difference of Republicans’ ratings of diversity of opinions among Republicans on polarized issues vs.&nbsp;non-polarized issues in the expected direction.</p>
+</blockquote>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="Polarization-Paper_files/figure-html/unnamed-chunk-53-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code> contrast estimate     SE   df t.ratio p.value
+ DemDem     0.0741 0.0355 55.6   2.088  0.0414
+ DemRep     0.1382 0.0320 42.5   4.317  0.0001
+ RepDem     0.0278 0.0368 47.8   0.754  0.4545
+ RepRep     0.0128 0.0430 67.0   0.297  0.7674
+
+Degrees-of-freedom method: kenward-roger </code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code> contrast       estimate     SE   df t.ratio p.value
+ DemInteraction  -0.0464 0.0437 74.8  -1.061  0.2919
+ RepInteraction  -0.1255 0.0466 78.9  -2.694  0.0086
+
+Degrees-of-freedom method: kenward-roger </code></pre>
+</div>
+</div>
+<blockquote class="blockquote">
+<p>Democrats in both the Democratic framing (DemDem contrast; b = 0.074, t(55.6) = 2.088, p = .0414; note that this is marginally significant) and the Republican framing (DemRep contrast; b = 0.138, t(42.5) = 4.317, p &lt; .001) thought there were significantly <em>more</em> homogeneous opinions within Republicans on polarized vs.&nbsp;non-polarized topics.</p>
+</blockquote>
+<blockquote class="blockquote">
+<p>In the Democratic framing, both Democrats (DemDem contrast; b = -1.478, t(63.9) = -5.949, p &lt; .001) and Republicans (RepDem contrast; b = -1.55, t(66.3) = -4.647, p &lt; .001) thought Republicans had significantly lower mean agreement on polarized vs.&nbsp;non-polarized topics.</p>
+</blockquote>
+</section>
+<section id="discussion-1" class="level2">
+<h2 class="anchored" data-anchor-id="discussion-1">Discussion</h2>
+<p>Adding <code>Framing</code> to the model does seem to have clarified the results for some items but not all. The results for <code>SelfOpinion</code> and <code>Thermometer</code> were the most clear and in line with hypotheses, while the results for <code>DemUpset</code>/<code>RepUpset</code> and <code>DemPartyID</code>/<code>RepPartyID</code> were mostly in line with hypotheses. However, the items measuring the homogeneity and mean of participants’ ratings of 20 hypothetical partisans still returned mixed results not interpretable as supporting our hypotheses, and adding <code>Framing</code> did not result in more significance regarding the <code>Personal</code> items.</p>
+</section>
+</section>
+<section id="conclusion-and-future-directions" class="level1">
+<h1>Conclusion and Future Directions</h1>
+<p>As expected, we found that polarized issues are associated with greater disagreement by party (<code>SelfOpinion</code>); that is, greater literal polarization. We also found that on polarized issues, a person’s opinion is seen as more diagnostic of party identity (<code>DemPartyID</code>/<code>RepPartyID</code>), is more upsetting if it counters the party line (<code>DemUpset</code>/<code>RepUpset</code>), and has a greater effect on feelings toward that person (<code>Thermometer</code>).</p>
+<p>Across both studies, the <code>SelfOpinion</code> and <code>Thermometer</code> items consistently and unambiguously conformed to our hypotheses, suggesting they are good indices of political polarization at the issue level. These items capture two theoretically important aspects of issue-level polarization: the individual’s position on the issue itself and the individual’s feelings towards others based on their issue stance (Dias &amp; Lelkes, 2022) which potentially signals partisan identity (Mason, 2015). These two items may thus be used to determine whether an issue is polarized on the issue level, both in absolute terms and in comparison to other issues.</p>
+<p>Importantly, the results did not support our hypotheses that polarized issues would be characterized by greater importance, position confidence, or moralization. Our results regarding importance are compatible with the results of Dias and Lelkes (2022), which demonstrated that among the polarized and non-polarized issues they examined, there was no strong relationship between polarization and perceived importance; thus, while highly polarized issues tend to be rated as highly important, not all highly important issues are highly polarized. This suggests it may be fruitful to investigate how and why important issues change in polarization over time.</p>
+<p>These findings may inform future research which aims to understand what causes the polarization of an issue to change across time. While there are many examples of issues which have become more polarized over time, there also exist formerly polarized issues which are much less polarized today. This suggests the possibility that the right circumstances or interventions can depolarize topics, creating more space for civil deliberation and allowing public attention to be shifted to other important topics.</p>
+</section>
+
+<div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" id="quarto-citation"><h2 class="anchored quarto-appendix-heading">Citation</h2><div><div class="quarto-appendix-secondary-label">BibTeX citation:</div><pre class="sourceCode code-with-copy quarto-appendix-bibtex"><code class="sourceCode bibtex">@online{diao2025,
+  author = {Diao, Kenneth and Buttrick, Nick},
+  title = {A {Measure} of {Issue-Position} {Polarization}},
+  date = {2025-12-10},
+  langid = {en},
+  abstract = {Issues can change in polarization over time. It follows
+    that items which measure affective political polarization can be
+    useful in tracking polarization shifts over time and relating these
+    to other phenomena. To this end, we created and tested several such
+    items across a variety of political topics. We found that the
+    clearest indicators of issue polarization were divergences between
+    partisan opinions on the issue (`SelfOpinion`) and shifts in
+    affective appraisals of others based on their opinions on the issue
+    (`Thermometer1`). These items may thus be used as indices of
+    affective political polarization.}
+}
+</code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre><div class="quarto-appendix-secondary-label">For attribution, please cite this work as:</div><div id="ref-diao2025" class="csl-entry quarto-appendix-citeas" role="listitem">
+Diao, Kenneth, and Nick Buttrick. 2025. <span>“A Measure of
+Issue-Position Polarization.”</span> A Measure of Issue-Position
+Polarization. December 10, 2025.
+</div></div></section></div></main>
+<!-- /main column -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+        const codeEl = trigger.previousElementSibling.cloneNode(true);
+        for (const childEl of codeEl.children) {
+          if (isCodeAnnotation(childEl)) {
+            childEl.remove();
+          }
+        }
+        return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

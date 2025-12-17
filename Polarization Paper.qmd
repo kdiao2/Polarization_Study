@@ -1,0 +1,2123 @@
+---
+title: A Measure of Issue-Position Polarization
+author:
+  - name: Kenneth Diao
+    orcid: 0009-0007-5868-1426
+    corresponding: true
+    email: kdiao2@wisc.edu
+    roles:
+      - Author
+      - Editor
+    affiliations:
+      - University of Wisconsin-Madison
+  - name: Nick Buttrick
+    orcid:
+    corresponding: true
+    email: nbuttrick@wisc.edu
+    roles:
+      - Author
+      - Editor
+    affiliations:
+      - University of Wisconsin-Madison
+keywords:
+  - Polarization
+abstract: |
+  Issues can change in polarization over time. It follows that items which measure affective political polarization can be useful in tracking polarization shifts over time and relating these to other phenomena. To this end, we created and tested several such items across a variety of political topics. We found that the clearest indicators of issue polarization were divergences between partisan opinions on the issue (`SelfOpinion`) and shifts in affective appraisals of others based on their opinions on the issue (`Thermometer1`). These items may thus be used as indices of affective political polarization.
+date: last-modified
+# bibliography: 
+citation:
+  container-title: A Measure of Issue-Position Polarization
+number-sections: false
+---
+
+# Introduction
+
+Since the 1970s, political issues in the United States have become increasingly polarized between the Democratic and Republican Parties (Abramowitz & Saunders, 2008; Dias & Lelkes, 2022). While some have argued that increased polarization is largely restricted to party elites (e.g., Fiorina et al., 2005), there is evidence to suggest that polarization has increased significantly in the mass public as well (Abramowitz & Saunders, 2008; Abramowitz, 2010; Iyengar et al., 2012). Mason (2015) finds that increased mass polarization since the 1980s is largely the result of partisan-ideological sorting but also reports a significant increase in issue position extremity over the same time period. These findings suggest that political polarization is not fixed and intrinsic to the issues themselves, but subject to change given external cues and contextual factors.
+
+A number of historical examples demonstrate that polarization on specific issues can fluctuate over time. In the 1980s, mandatory seatbelt laws were a subject of fierce public and political debate, but the issue has since become less contentious and salient in American politics (not sure of what is a good reputable source to cite here; ideally someone did a study). More recently, the issue of providing aid to Ukraine has shifted from one where there was general consensus between Democrats and Republicans to one in which partisans have significant disagreements (https://www.pewresearch.org/short-reads/2024/11/25/wide-partisan-divisions-remain-in-americans-views-of-the-war-in-ukraine/). Therefore, understanding how and why issues become polarized/depolarized could be valuable to understanding why party polarization as a whole is increasing and what can be done to mitigate the negative effects of polarization.
+
+While many measures of political polarization exist, the authors are unaware of any which measure affective polarization at the issue level. Some measures---such as the ANES 100-point feeling thermometers (e.g., Iyengar et al., 2019)---measure how individuals feel towards in-party and out-party members, focusing on affect but omitting issues entirely. Other measures, such as the ANES issue position extremity index (e.g., Mason et al., 2015), do measure individuals' issue positions. But while such measures may be able to indicate whether an issue is polarized in a literal sense (i.e., that opinions in the population are divided between two extremes), they do not account for partisan antipathy often associated with polarization.
+
+To answer the questions of how and why issue polarization changes over time, it is important to have a measure of issue-level polarization which also captures important drivers of partisan animosity, including affective, interpersonal, and identitarian elements. Such a measure would make it possible to gauge the effectiveness of interventions in shifting individuals' levels of political polarization.
+
+# Pilot Study 1
+
+## Methods
+
+### Survey Creation and Hypotheses
+
+We created the survey items around several hypotheses based in the political psychology literature regarding political polarization. There is general agreement that political polarization is characterized by more extreme positions on polarized issues (Mason et al., 2015; Dias & Lelkes, 2022), moralization of issue positions (Layman et al., 2006), greater identification of issue position with partisan identity (Abramowitz & Saunders, 2008), and greater affective responses (Iyengar et al., 2019). Some studies also suggest that individuals are more likely to see out-party members as more homogeneous in opinion on polarized issues than on non-polarized issues. Based on these findings, we lay out several hypotheses and the survey items which correspond to them.
+
+#### Table 1
+
+| Item Name | Item Text | Hypothesis |
+|:----------:|:--------:|:---------:|
+| `SelfOpinion` | "When it comes to \[issue\], some people believe that \[position\]. Other people, however, believe that \[other position\]. How much do you agree or disagree that \[position\]." | Participants will give more extreme answers in response to polarized than non-polarized topics, with Democrats having significantly lower agreement and Republicans having higher agreement in the polarized condition |
+| `Personal_1`, `Personal_2`, `Personal_3` | 1. "\[issue\] is important to me." 2. "I am confident in my position on \[issue\]." 3. "There is a morally right and wrong position to hold about \[issue\]." | Participants will rate importance, confidence, and moral significance (respectively) more highly for polarized than non-polarized topics |
+| `DemPartyID`, `RepPartyID` | "Suppose you meet a person for the first time. If you learned that this person supported \[position\], how confident would you be about their support for the \[Democratic/Republican\] Party?" | Participants will be more confident when inferring a hypothetical person’s political identity given their response to a polarized prompt vs. a non-polarized prompt |
+| `DemUpset`, `RepUpset` | "Suppose you meet a person for the first time. If you learned that this person supported \[position\], how would you feel about them?" | Participants will feel significantly more upset when a hypothetical person claims to identify with the participant's party but holds an incongruent viewpoint on the focal issue in the polarized condition (vs. the non-polarized condition) |
+| `Thermometer_1` | "Suppose you meet a person for the first time. If you learned that this person supported \[position\], how would you feel about them?" | Participants will give more extreme temperature ratings in response to polarized vs. non-polarized topics, with Democrats having significantly lower temperature ratings and Republicans having higher temperature ratings in the polarized condition |
+| `GiniDem`, `GiniRep` | "If 20 \[Democrats/Republicans\] were asked their opinion about \[issue\], how do you think each would respond?" | Participants will rate their own party members as being more diverse in opinion than the other party’s members. |
+| `MeanDem`, `MeanRep` | "If 20 \[Democrats/Republicans\] were asked their opinion about \[issue\], how do you think each would respond?" | On polarized issues, participants will rate Democrats as having more pro-Democratic views than Republicans on average, and vice versa. |
+
+We needed a set of real partisan and non-partisan issues to test these hypotheses. To this end, we consulted the first study from Dias & Lelkes (2022), where they provide the perceived stances of Democrats and Republicans on a range of issues. This serves as a "snapshot" of which issues are polarized and which are not against which we can validate our measures.
+
+We ultimately selected 20 topics, 13 polarized and 7 non-polarized, with the great majority being drawn from Dias and Lelkes (2022). Classification of a topic as polarized vs. non-polarized referenced Dias & Lelkes (2022) where possible. Survey items were repeated once for each topic. See Table 2 for a full list of topics.
+
+#### Table 2
+
+| Topic Number | Polarization | Topic | Democrat position (short) | Republican position (short) | Democrat position (long) | Republican position (long) |
+|--------------|-------|------------|------------|---------------|---------------|
+| 1 | 0 | mobile data | allowing the sale of mobile consumer data | banning the sale of mobile consumer data | consumers voluntarily provide data to their mobile phone carriers, and carriers should be allowed to sell this data | mobile phone carriers should be prohibited from selling customers' data, because this sale is an invasion of privacy |
+| 2 | 0 | eminent domain | restricting eminent domain | allowing eminent domain | the government should never be allowed to take a citizen's private property, regardless of purpose or compensation | the government should be able to seize private property if the land is needed for a public project (like a highway) and the owner is fairly compensated |
+| 3 | 0 | taxing groceries | allowing taxes on groceries | banning taxes on groceries | groceries are bought and sold like any other good, and the government should be able to tax them | local governments should not be allowed to tax groceries, because basic staples like food should not be made more expensive |
+| 4 | 1 | Social Security | cutting Social Security | maintaining Social Security | the government needs to cut Social Security benefits to reduce spending | the government should not cut Social Security benefits to reduce spending |
+| 5 | 1 | insulin pricing | not regulating insulin pricing | regulating insulin pricing | drug companies should be allowed to charge whatever price they want for insulin | insulin prices should be capped, as many diabetics cannot afford insulin at its current prices |
+| 6 | 1 | government services | providing fewer government services | providing more government services | the government should provide fewer services, even in areas such as health and education, in order to reduce spending | it is important for the government to provide many more services even if it means an increase in spending |
+| 7 | 1 | employment benefits | allowing businesses to determine benefits | regulating the benefits that businesses provide | no one is forced to work for any business, and companies should be allowed to decide which of their employees get benefits | the government should decide which employees deserve benefits, so that part-time workers and contractors won't be exploited |
+| 8 | 1 | getting ahead | letting each person get ahead on their own | government support for people to get ahead | the government should just let each person get ahead on their own | the government should see to it that every person has a job and a good standard of living |
+| 9 | 1 | abortion | prohibiting all abortion | allowing women to choose if they need an abortion | abortion should never be permitted | a woman should always be able to obtain an abortion as a matter of personal choice |
+| 10 | 1 | defense spending | increasing defense spending | decreasing defense spending | defense spending should be greatly increased | defense spending should be greatly decreased |
+| 11 | 1 | health insurance | allowing only private health insurance* | allowing government-supported health insurance | medical expenses should be paid by individuals, and through private insurance plans like Blue Cross | there should be a government insurance plan which would cover all medical and hospital expenses for everyone |
+| 12 | 1 | gun sales | make buying a gun easier | make buying a gun harder | the federal government should make it easier for people to buy a gun | the federal government should make it more difficult for people to buy a gun |
+| 13 | 1 | DREAMers | deporting DREAMers | allowing DREAMers to stay in the US | immigrants brought to the U.S. illegally as children should be sent back to where they came from | immigrants brought to the U.S. illegally as children should be allowed to live and work in the U.S. and eventually become citizens |
+| 14 | 1 | same-sex marriage | letting states determine whether they want to allow same-sex marriage | letting any American couple marry, no matter the state in which they live | individual states should be able to determine whether they wish to allow for legally recognized same-sex marriages | all American couples should have the right to marry |
+| 15 | 0 | the child tax-credit | cutting the child tax-credit | expanding the child tax-credit | the government should not expand the child tax credit in order to avoid increasing the federal deficit | the government should increase support to familes with children by providing them an increased tax credit |
+| 16 | 1 | workplace oversight | reducing oversight of workplaces | increasing oversight of workplaces | individual businesses should be able to determine the rules governing their workplaces without interference from the government | the government should tighten workplace safety rules to ensure that all workers are protected from harm |
+| 17 | 1 | affirmative action | banning affirmative action in hiring | encouraging affirmative action in hiring | race-based preference in hiring and promotion is wrong because it gives people advantages they haven't earned** | because of past discrimination, certain groups should be given preference in hiring and promotion |
+| 18 | 0 | seatbelt use | deregulating seatbelt use | mandating seatbelt use | drivers should have the ability to drive without their seatbelt on, with no alarms, if they so choose | all cars should have sensors to monitor whether the driver is wearing a seatbelt while the car is in motion in order to save lives |
+| 19 | 0 | student athlete sponsorships | banning student-athlete sponsorships | allowing student athlete sponsorships | paying student-athletes destroys the amateurism that underlies college athletics | student-athletes should be able to be paid for their labor just like any other workers |
+| 20 | 0 | electrician licenses | not requiring electricians to have licenses | requiring electricians to have licenses | requiring electricians to have licenses will unnecessarily drive up the cost of electrical work | requiring electricians to have licenses minimizes the risks of faulty electrical work |
+
+### Data Collection and Analysis
+
+This survey was composed of n = 140 individuals drawn from the undergraduate participant pool at the University of Wisconsin-Madison through SONA. The survey was administered through Prolific, an online data collection platform. The survey consisted of a set of questions regarding their own beliefs, their affective reactions to others' beliefs, and their beliefs about the beliefs of other (hypothetical) individuals. The participants completed this set of items for each of the 20 topics. For each item, we created a multilevel model in which the response to the item served as the dependent variable (`DV`), while the polarization of the topic (`Pol`) and the participant's party identity (`Party`; collapsed to either 0=Democrat or 1=Republican) were the independent variables. `Party` varies within `Topic` but not within `ID` (participant), while `Pol` varies within `ID` (as each participant answers questions about polarized and non-polarized topics) but not within `Topic`. For this study, therefore, each model followed the format:
+
+$$DV = Pol*Party+(Party|Topic)+(Pol|ID)$$
+While power for multilevel designs is difficult to determine, an estimate using PANGEA suggested that a sample of 125 individuals (with 20 stimuli fully nested within 2 within-subjects conditions, with default estimates of a participant variance of .25 and an error + stimuli*condition variance of .5) should provide 82% power to detect a condition effect of d = .20. This suggests the current model should be sufficiently well-powered.
+
+```{r}
+#| message: false
+#| warning: false
+#| echo: false
+#| results: "hide"
+
+# suppressing warnings because otherwise tidyverse and lme4 have a conflict which halts execution
+options(conflicts.policy = list(warn = FALSE))
+
+library(lme4)
+library(lmerTest)
+library(readr)
+library(stringr)
+library(dplyr)
+library(DescTools)
+library(tidyverse)
+```
+
+```{r}
+#| message: false
+#| warning: false
+#| echo: false
+#| results: "hide"
+
+rm(list = ls())
+path_data <- ""
+
+#read in data
+polarization_df <- read_csv(here::here(path_data, "Polarization Measures Test.csv"))
+topics <- read_csv("PoliticalTopicsCoded.csv") |> 
+  dplyr::select(c("Polarization", "Field 1"))
+  
+names(topics)[names(topics) == "Field 1"] <- "Topic"
+
+#remove the columns about date, time, response type, etc.
+polarization_df <- polarization_df |> dplyr::select(-c(StartDate:UserLanguage))
+
+#remove rows which contain question content
+polarization_df <- polarization_df[-c(1, 2),]
+
+#generate ID for each participant
+ID <- c(1:nrow(polarization_df))
+polarization_df <- cbind(ID, polarization_df)
+```
+
+```{r}
+#| message: false
+#| warning: false
+#| echo: false
+#| results: "hide"
+
+#Take the base dataset, and then calculate the Gini scores (by ID-ing which are the relevant column prefixes - this code groups things by row and then does row-wise calculations, which is useful)
+
+# convert columns with "Dist" to numerics so Gini() and mean() can handle them
+# problem for mean: need to multiple number of responses per bin by bin number (1, 2, 3, 4, 5) before averaging
+polarization_df <- polarization_df |>
+  dplyr::mutate(across(contains("Dist"), as.numeric))
+
+# regarding Gini: (1, 2, 3, 4, 5) represent the bins, while c_across(...) represents the frequencies in each bin
+# regarding weighted.mean: (1, 2, 3, 4, 5) represent the bins, while c_across(...) represents the frequencies in each bin
+
+polarization_df <- polarization_df |>
+  dplyr::rowwise() |>
+  dplyr::mutate(
+    "1_GiniDem" = 
+      Gini(c(1, 2, 3, 4, 5), dplyr::c_across(starts_with("1_DemDist"))),
+    "1_MeanDem" = 
+      weighted.mean(c(1, 2, 3, 4, 5), dplyr::c_across(starts_with("1_DemDist"))),
+    "1_GiniRep" = 
+      Gini(c(1, 2, 3, 4, 5), dplyr::c_across(starts_with("1_RepDist"))),
+    "1_MeanRep" = 
+      weighted.mean(c(1, 2, 3, 4, 5), dplyr::c_across(starts_with("1_RepDist")))
+         ) |>
+  ungroup()
+
+polarization_df <- polarization_df |>
+  dplyr::rowwise() |>
+  dplyr::mutate(
+    "2_GiniDem" = 
+      Gini(c(1, 2, 3, 4, 5), dplyr::c_across(starts_with("2_DemDist"))),
+    "2_MeanDem" = 
+      weighted.mean(c(1, 2, 3, 4, 5), dplyr::c_across(starts_with("2_DemDist"))),
+    "2_GiniRep" = 
+      Gini(c(1, 2, 3, 4, 5), dplyr::c_across(starts_with("2_RepDist"))),
+    "2_MeanRep" = 
+      weighted.mean(c(1, 2, 3, 4, 5), dplyr::c_across(starts_with("2_RepDist")))
+         ) |>
+  ungroup()
+
+polarization_df <- polarization_df |>
+  dplyr::rowwise() |>
+  dplyr::mutate(
+    "3_GiniDem" = 
+      Gini(c(1, 2, 3, 4, 5), dplyr::c_across(starts_with("3_DemDist"))),
+    "3_MeanDem" = 
+      weighted.mean(c(1, 2, 3, 4, 5), dplyr::c_across(starts_with("3_DemDist"))),
+    "3_GiniRep" = 
+      Gini(c(1, 2, 3, 4, 5), dplyr::c_across(starts_with("3_RepDist"))),
+    "3_MeanRep" = 
+      weighted.mean(c(1, 2, 3, 4, 5), dplyr::c_across(starts_with("3_RepDist")))
+         ) |>
+  ungroup()
+
+polarization_df <- polarization_df |>
+  dplyr::rowwise() |>
+  dplyr::mutate(
+    "4_GiniDem" = 
+      Gini(c(1, 2, 3, 4, 5), dplyr::c_across(starts_with("4_DemDist"))),
+    "4_MeanDem" = 
+      weighted.mean(c(1, 2, 3, 4, 5), dplyr::c_across(starts_with("4_DemDist"))),
+    "4_GiniRep" = 
+      Gini(c(1, 2, 3, 4, 5), dplyr::c_across(starts_with("4_RepDist"))),
+    "4_MeanRep" = 
+      weighted.mean(c(1, 2, 3, 4, 5), dplyr::c_across(starts_with("4_RepDist")))
+         ) |>
+  ungroup()
+
+polarization_df <- polarization_df |>
+  dplyr::rowwise() |>
+  dplyr::mutate(
+    "5_GiniDem" = 
+      Gini(c(1, 2, 3, 4, 5), dplyr::c_across(starts_with("5_DemDist"))),
+    "5_MeanDem" = 
+      weighted.mean(c(1, 2, 3, 4, 5), dplyr::c_across(starts_with("5_DemDist"))),
+    "5_GiniRep" = 
+      Gini(c(1, 2, 3, 4, 5), dplyr::c_across(starts_with("5_RepDist"))),
+    "5_MeanRep" = 
+      weighted.mean(c(1, 2, 3, 4, 5), dplyr::c_across(starts_with("5_RepDist")))
+         ) |>
+  ungroup()
+
+polarization_df <- polarization_df |>
+  dplyr::rowwise() |>
+  dplyr::mutate(
+    "6_GiniDem" = 
+      Gini(c(1, 2, 3, 4, 5), dplyr::c_across(starts_with("6_DemDist"))),
+    "6_MeanDem" = 
+      weighted.mean(c(1, 2, 3, 4, 5), dplyr::c_across(starts_with("6_DemDist"))),
+    "6_GiniRep" = 
+      Gini(c(1, 2, 3, 4, 5), dplyr::c_across(starts_with("6_RepDist"))),
+    "6_MeanRep" = 
+      weighted.mean(c(1, 2, 3, 4, 5), dplyr::c_across(starts_with("6_RepDist")))
+         ) |>
+  ungroup()
+
+polarization_df <- polarization_df |>
+  dplyr::rowwise() |>
+  dplyr::mutate(
+    "7_GiniDem" = 
+      Gini(c(1, 2, 3, 4, 5), dplyr::c_across(starts_with("7_DemDist"))),
+    "7_MeanDem" = 
+      weighted.mean(c(1, 2, 3, 4, 5), dplyr::c_across(starts_with("7_DemDist"))),
+    "7_GiniRep" = 
+      Gini(c(1, 2, 3, 4, 5), dplyr::c_across(starts_with("7_RepDist"))),
+    "7_MeanRep" = 
+      weighted.mean(c(1, 2, 3, 4, 5), dplyr::c_across(starts_with("7_RepDist")))
+         ) |>
+  ungroup()
+
+polarization_df <- polarization_df |>
+  dplyr::rowwise() |>
+  dplyr::mutate(
+    "8_GiniDem" = 
+      Gini(c(1, 2, 3, 4, 5), dplyr::c_across(starts_with("8_DemDist"))),
+    "8_MeanDem" = 
+      weighted.mean(c(1, 2, 3, 4, 5), dplyr::c_across(starts_with("8_DemDist"))),
+    "8_GiniRep" = 
+      Gini(c(1, 2, 3, 4, 5), dplyr::c_across(starts_with("8_RepDist"))),
+    "8_MeanRep" = 
+      weighted.mean(c(1, 2, 3, 4, 5), dplyr::c_across(starts_with("8_RepDist")))
+         ) |>
+  ungroup()
+
+polarization_df <- polarization_df |>
+  dplyr::rowwise() |>
+  dplyr::mutate(
+    "9_GiniDem" = 
+      Gini(c(1, 2, 3, 4, 5), dplyr::c_across(starts_with("9_DemDist"))),
+    "9_MeanDem" = 
+      weighted.mean(c(1, 2, 3, 4, 5), dplyr::c_across(starts_with("9_DemDist"))),
+    "9_GiniRep" = 
+      Gini(c(1, 2, 3, 4, 5), dplyr::c_across(starts_with("9_RepDist"))),
+    "9_MeanRep" = 
+      weighted.mean(c(1, 2, 3, 4, 5), dplyr::c_across(starts_with("9_RepDist")))
+         ) |>
+  ungroup()
+
+polarization_df <- polarization_df |>
+  dplyr::rowwise() |>
+  dplyr::mutate(
+    "10_GiniDem" = 
+      Gini(c(1, 2, 3, 4, 5), dplyr::c_across(starts_with("10_DemDist"))),
+    "10_MeanDem" = 
+      weighted.mean(c(1, 2, 3, 4, 5), dplyr::c_across(starts_with("10_DemDist"))),
+    "10_GiniRep" = 
+      Gini(c(1, 2, 3, 4, 5), dplyr::c_across(starts_with("10_RepDist"))),
+    "10_MeanRep" = 
+      weighted.mean(c(1, 2, 3, 4, 5), dplyr::c_across(starts_with("10_RepDist")))
+         ) |>
+  ungroup()
+
+polarization_df <- polarization_df |>
+  dplyr::rowwise() |>
+  dplyr::mutate(
+    "11_GiniDem" = 
+      Gini(c(1, 2, 3, 4, 5), dplyr::c_across(starts_with("11_DemDist"))),
+    "11_MeanDem" = 
+      weighted.mean(c(1, 2, 3, 4, 5), dplyr::c_across(starts_with("11_DemDist"))),
+    "11_GiniRep" = 
+      Gini(c(1, 2, 3, 4, 5), dplyr::c_across(starts_with("11_RepDist"))),
+    "11_MeanRep" = 
+      weighted.mean(c(1, 2, 3, 4, 5), dplyr::c_across(starts_with("11_RepDist")))
+         ) |>
+  ungroup()
+
+polarization_df <- polarization_df |>
+  dplyr::rowwise() |>
+  dplyr::mutate(
+    "12_GiniDem" = 
+      Gini(c(1, 2, 3, 4, 5), dplyr::c_across(starts_with("12_DemDist"))),
+    "12_MeanDem" = 
+      weighted.mean(c(1, 2, 3, 4, 5), dplyr::c_across(starts_with("12_DemDist"))),
+    "12_GiniRep" = 
+      Gini(c(1, 2, 3, 4, 5), dplyr::c_across(starts_with("12_RepDist"))),
+    "12_MeanRep" = 
+      weighted.mean(c(1, 2, 3, 4, 5), dplyr::c_across(starts_with("12_RepDist")))
+         ) |>
+  ungroup()
+
+polarization_df <- polarization_df |>
+  dplyr::rowwise() |>
+  dplyr::mutate(
+    "13_GiniDem" = 
+      Gini(c(1, 2, 3, 4, 5), dplyr::c_across(starts_with("13_DemDist"))),
+    "13_MeanDem" = 
+      weighted.mean(c(1, 2, 3, 4, 5), dplyr::c_across(starts_with("13_DemDist"))),
+    "13_GiniRep" = 
+      Gini(c(1, 2, 3, 4, 5), dplyr::c_across(starts_with("13_RepDist"))),
+    "13_MeanRep" = 
+      weighted.mean(c(1, 2, 3, 4, 5), dplyr::c_across(starts_with("13_RepDist")))
+         ) |>
+  ungroup()
+
+polarization_df <- polarization_df |>
+  dplyr::rowwise() |>
+  dplyr::mutate(
+    "14_GiniDem" = 
+      Gini(c(1, 2, 3, 4, 5), dplyr::c_across(starts_with("14_DemDist"))),
+    "14_MeanDem" = 
+      weighted.mean(c(1, 2, 3, 4, 5), dplyr::c_across(starts_with("14_DemDist"))),
+    "14_GiniRep" = 
+      Gini(c(1, 2, 3, 4, 5), dplyr::c_across(starts_with("14_RepDist"))),
+    "14_MeanRep" = 
+      weighted.mean(c(1, 2, 3, 4, 5), dplyr::c_across(starts_with("14_RepDist")))
+         ) |>
+  ungroup()
+
+polarization_df <- polarization_df |>
+  dplyr::rowwise() |>
+  dplyr::mutate(
+    "15_GiniDem" = 
+      Gini(c(1, 2, 3, 4, 5), dplyr::c_across(starts_with("15_DemDist"))),
+    "15_MeanDem" = 
+      weighted.mean(c(1, 2, 3, 4, 5), dplyr::c_across(starts_with("15_DemDist"))),
+    "15_GiniRep" = 
+      Gini(c(1, 2, 3, 4, 5), dplyr::c_across(starts_with("15_RepDist"))),
+    "15_MeanRep" = 
+      weighted.mean(c(1, 2, 3, 4, 5), dplyr::c_across(starts_with("15_RepDist")))
+         ) |>
+  ungroup()
+
+polarization_df <- polarization_df |>
+  dplyr::rowwise() |>
+  dplyr::mutate(
+    "16_GiniDem" = 
+      Gini(c(1, 2, 3, 4, 5), dplyr::c_across(starts_with("16_DemDist"))),
+    "16_MeanDem" = 
+      weighted.mean(c(1, 2, 3, 4, 5), dplyr::c_across(starts_with("16_DemDist"))),
+    "16_GiniRep" = 
+      Gini(c(1, 2, 3, 4, 5), dplyr::c_across(starts_with("16_RepDist"))),
+    "16_MeanRep" = 
+      weighted.mean(c(1, 2, 3, 4, 5), dplyr::c_across(starts_with("16_RepDist")))
+         ) |>
+  ungroup()
+
+polarization_df <- polarization_df |>
+  dplyr::rowwise() |>
+  dplyr::mutate(
+    "17_GiniDem" = 
+      Gini(c(1, 2, 3, 4, 5), dplyr::c_across(starts_with("17_DemDist"))),
+    "17_MeanDem" = 
+      weighted.mean(c(1, 2, 3, 4, 5), dplyr::c_across(starts_with("17_DemDist"))),
+    "17_GiniRep" = 
+      Gini(c(1, 2, 3, 4, 5), dplyr::c_across(starts_with("17_RepDist"))),
+    "17_MeanRep" = 
+      weighted.mean(c(1, 2, 3, 4, 5), dplyr::c_across(starts_with("17_RepDist")))
+         ) |>
+  ungroup()
+
+polarization_df <- polarization_df |>
+  dplyr::rowwise() |>
+  dplyr::mutate(
+    "18_GiniDem" = 
+      Gini(c(1, 2, 3, 4, 5), dplyr::c_across(starts_with("18_DemDist"))),
+    "18_MeanDem" = 
+      weighted.mean(c(1, 2, 3, 4, 5), dplyr::c_across(starts_with("18_DemDist"))),
+    "18_GiniRep" = 
+      Gini(c(1, 2, 3, 4, 5), dplyr::c_across(starts_with("18_RepDist"))),
+    "18_MeanRep" = 
+      weighted.mean(c(1, 2, 3, 4, 5), dplyr::c_across(starts_with("18_RepDist")))
+         ) |>
+  ungroup()
+
+polarization_df <- polarization_df |>
+  dplyr::rowwise() |>
+  dplyr::mutate(
+    "19_GiniDem" = 
+      Gini(c(1, 2, 3, 4, 5), dplyr::c_across(starts_with("19_DemDist"))),
+    "19_MeanDem" = 
+      weighted.mean(c(1, 2, 3, 4, 5), dplyr::c_across(starts_with("19_DemDist"))),
+    "19_GiniRep" = 
+      Gini(c(1, 2, 3, 4, 5), dplyr::c_across(starts_with("19_RepDist"))),
+    "19_MeanRep" = 
+      weighted.mean(c(1, 2, 3, 4, 5), dplyr::c_across(starts_with("19_RepDist")))
+         ) |>
+  ungroup()
+
+polarization_df <- polarization_df |>
+  dplyr::rowwise() |>
+  dplyr::mutate(
+    "20_GiniDem" = 
+      Gini(c(1, 2, 3, 4, 5), dplyr::c_across(starts_with("20_DemDist"))),
+    "20_MeanDem" = 
+      weighted.mean(c(1, 2, 3, 4, 5), dplyr::c_across(starts_with("20_DemDist"))),
+    "20_GiniRep" = 
+      Gini(c(1, 2, 3, 4, 5), dplyr::c_across(starts_with("20_RepDist"))),
+    "20_MeanRep" = 
+      weighted.mean(c(1, 2, 3, 4, 5), dplyr::c_across(starts_with("20_RepDist")))
+         ) |>
+  ungroup()
+
+polarization_df <- polarization_df |> mutate(across(everything(), as.character))
+#Then, repeat the normal stimulus-as-random-type analyses for all four of these new variables
+
+psych::describe(as.numeric(polarization_df$`1_DemDist_1`))
+Gini(as.numeric(polarization_df$`1_DemDist_1`))
+```
+
+```{r}
+#| message: false
+#| warning: false
+#| echo: false
+#| results: "hide"
+
+#pivot data into long format
+polarization_long_df <- polarization_df |>
+  tidyr::pivot_longer(!c(ID:WeThey),
+                      names_to = "Name",
+                      values_to = "DV")
+
+#join the topics dataframe to the main dataframe by topic number
+polarization_long_df <- polarization_long_df |> 
+  dplyr::mutate(Topic = as.numeric(substring(Name, 0, regexpr("_", Name) - 1))) |>
+  dplyr::mutate(Name = substring(Name, regexpr("_", Name) + 1)) 
+
+polarization_long_df <- polarization_long_df |>
+  dplyr::left_join(topics, by = "Topic")
+
+#rename Polarization to Pol
+names(polarization_long_df)[names(polarization_long_df) == "Polarization"] <- "Pol"
+
+#mutate all applicable fields to be numeric
+polarization_long_df <- polarization_long_df |>
+  dplyr::mutate(PartyID = as.numeric(PartyID),
+                AffilImp = as.numeric(AffilImp),
+                WeThey = as.numeric(WeThey),
+                DV = as.numeric(DV))
+
+#add a dummy variable coding for party
+polarization_long_df <- polarization_long_df |>
+  dplyr::mutate(Party = case_when(
+    PartyID %in% c(1, 2, 3) ~ "Democrat",
+    PartyID %in% c(4, 5, 6) ~ "Republican")) |>
+  dplyr::mutate(Party = factor(Party))
+
+polarization_long_df <- polarization_long_df |>
+  dplyr::mutate(Pol = factor(Pol))
+```
+
+```{r}
+#| message: false
+#| warning: false
+#| echo: false
+#| results: "hide"
+
+#SelfOpinion
+#convergence problem: 1 negative eigenvalue
+#not strong prereg predictions, see a sig negative effect
+Mod.SelfOpinion<-lmer(DV~Pol*Party+(Party|Topic)+(Pol|ID), data=polarization_long_df, subset=Name=="SelfOpinion")
+summary(Mod.SelfOpinion)
+```
+
+```{r}
+#| message: false
+#| warning: false
+#| echo: false
+#| results: "hide"
+
+#strong prereg predicted positive effects, see no significant effects
+#Personal_1
+Mod.Personal_1 <-lmer(DV~Pol*Party+(Party|Topic)+(Pol|ID), data=polarization_long_df, subset=Name=="Personal_1")
+summary(Mod.Personal_1)
+
+#Personal_2
+#strong predicted positive effects, no significant effects
+Mod.Personal_2 <-lmer(DV~Pol*Party+(Party|Topic)+(Pol|ID), data=polarization_long_df, subset=Name=="Personal_2")
+summary(Mod.Personal_2)
+
+#Personal_3
+#strong predicted positive effects, no significant effects (only marginal)
+Mod.Personal_3 <-lmer(DV~Pol*Party+(Party|Topic)+(Pol|ID), data=polarization_long_df, subset=Name=="Personal_3")
+summary(Mod.Personal_3)
+```
+
+```{r}
+#| message: false
+#| warning: false
+#| echo: false
+#| results: "hide"
+
+#DemPartyID
+Mod.DemPartyID <-lmer(DV~Pol*Party+(Party|Topic)+(Pol|ID), data=polarization_long_df, subset=Name=="DemPartyID")
+summary(Mod.DemPartyID)
+
+#RepPartyID
+Mod.RepPartyID <-lmer(DV~Pol*Party+(Party|Topic)+(Pol|ID), data=polarization_long_df, subset=Name=="RepPartyID")
+summary(Mod.RepPartyID)
+```
+
+```{r}
+#| message: false
+#| warning: false
+#| echo: false
+#| results: "hide"
+
+#DemUpset
+Mod.DemUpset <-lmer(DV~Pol+(1|Topic)+(Pol|ID), data=polarization_long_df, subset=Name=="DemUpset")
+summary(Mod.DemUpset)
+
+#unexpected nonsignificance in RepUpset; could it be because most subjects (67%) are Dem?
+#RepUpset
+Mod.RepUpset <-lmer(DV~Pol+(1|Topic)+(Pol|ID), data=polarization_long_df, subset=Name=="RepUpset")
+summary(Mod.RepUpset)
+```
+
+```{r}
+#| message: false
+#| warning: false
+#| echo: false
+#| results: "hide"
+
+#Thermometer_1
+Mod.Thermometer_1 <-lmer(DV~Pol*Party+(Party|Topic)+(Pol|ID), data=polarization_long_df, subset=Name=="Thermometer_1")
+summary(Mod.Thermometer_1)
+```
+
+```{r}
+#| message: false
+#| warning: false
+#| echo: false
+#| results: "hide"
+
+#DemDist_1
+Mod.DemDist_1 <-lmer(DV~Pol*Party+(Party|Topic)+(Pol|ID), data=polarization_long_df, subset=Name=="DemDist_1")
+summary(Mod.DemDist_1)
+
+#DemDist_2
+Mod.DemDist_2 <-lmer(DV~Pol*Party+(Party|Topic)+(Pol|ID), data=polarization_long_df, subset=Name=="DemDist_2")
+summary(Mod.DemDist_2)
+
+#DemDist_3
+Mod.DemDist_3 <-lmer(DV~Pol*Party+(Party|Topic)+(Pol|ID), data=polarization_long_df, subset=Name=="DemDist_3")
+summary(Mod.DemDist_3)
+
+#DemDist_4
+Mod.DemDist_4 <-lmer(DV~Pol*Party+(Party|Topic)+(Pol|ID), data=polarization_long_df, subset=Name=="DemDist_4")
+summary(Mod.DemDist_4)
+
+#DemDist_5
+Mod.DemDist_5 <-lmer(DV~Pol*Party+(Party|Topic)+(Pol|ID), data=polarization_long_df, subset=Name=="DemDist_5")
+summary(Mod.DemDist_5)
+```
+
+```{r}
+#| message: false
+#| warning: false
+#| echo: false
+#| results: "hide"
+
+#RepDist_1
+Mod.RepDist_1 <-lmer(DV~Pol*Party+(Party|Topic)+(Pol|ID), data=polarization_long_df, subset=Name=="RepDist_1")
+summary(Mod.RepDist_1)
+
+#RepDist_2
+Mod.RepDist_2 <-lmer(DV~Pol*Party+(Party|Topic)+(Pol|ID), data=polarization_long_df, subset=Name=="RepDist_2")
+summary(Mod.RepDist_2)
+
+#RepDist_3
+Mod.RepDist_3 <-lmer(DV~Pol*Party+(Party|Topic)+(Pol|ID), data=polarization_long_df, subset=Name=="RepDist_3")
+summary(Mod.RepDist_3)
+
+#RepDist_4
+Mod.RepDist_4 <-lmer(DV~Pol*Party+(Party|Topic)+(Pol|ID), data=polarization_long_df, subset=Name=="RepDist_4")
+summary(Mod.RepDist_4)
+
+#RepDist_5
+Mod.RepDist_5 <-lmer(DV~Pol*Party+(Party|Topic)+(Pol|ID), data=polarization_long_df, subset=Name=="RepDist_5")
+summary(Mod.RepDist_5)
+```
+
+```{r}
+#| message: false
+#| warning: false
+#| echo: false
+#| results: "hide"
+
+#GiniDem
+Mod.GiniDem <-lmer(DV~Pol*Party+(Party|Topic)+(Pol|ID), data=polarization_long_df, subset=Name=="GiniDem")
+summary(Mod.GiniDem)
+```
+
+```{r}
+#| message: false
+#| warning: false
+#| echo: false
+#| results: "hide"
+
+#MeanDem
+Mod.MeanDem <-lmer(DV~Pol*Party+(Party|Topic)+(Pol|ID), data=polarization_long_df, subset=Name=="MeanDem")
+summary(Mod.MeanDem)
+```
+
+```{r}
+#| message: false
+#| warning: false
+#| echo: false
+#| results: "hide"
+
+#GiniRep
+Mod.GiniRep<-lmer(DV~Pol*Party+(Party|Topic)+(Pol|ID), data=polarization_long_df, subset=Name=="GiniRep")
+summary(Mod.GiniRep)
+```
+
+```{r}
+#| message: false
+#| warning: false
+#| echo: false
+#| results: "hide"
+
+#MeanRep
+Mod.MeanRep <-lmer(DV~Pol*Party+(Party|Topic)+(Pol|ID), data=polarization_long_df, subset=Name=="MeanRep")
+summary(Mod.MeanRep)
+```
+
+## Results
+
+For the sake of brevity, we have included the most focal results in the paper. Full results and visualizations can be found in the supplement.
+
+**`SelfOpinion` Question text: "When it comes to lmfield1, some people believe that lmfield3. Other people, however, believe that lmfield4. How much do you agree or disagree that lmfield3"**
+
+> We observe that individuals are more likely to *disagree* when the topic is polarized than when it is not. The interaction between `Pol` and `Party` is significant, with b = .802, t(150.96) = 5.83, and p \< .001. This suggests that the effect of polarization is stronger for Democrats (i.e., makes them more inclined to disagree) than Republicans, which is largely in line with our hypotheses. However, Republicans did not *increase* in agreement but actually nonsignificantly decreased in agreement, which was not in line with our hypotheses.
+
+```{r}
+#| message: false
+#| warning: false
+#| echo: false
+
+# SelfOpinion
+# sjPlot::plot_model(Mod.SelfOpinion, title = "SelfOpinion", colors = c("black", "black"))
+sjPlot::plot_model(Mod.SelfOpinion, type = "pred", terms = c("Pol", "Party"), title = "Democrats Have Significantly Lower Agreement With Pro-Republican Positions on Polarized Issues", axis.title = c("Issue Polarization", "Agreement"), colors = c("#083A90", "#DE0100")) +
+  scale_x_continuous(breaks = c(0, 1), labels = c("Non-Polarized", "Polarized"))
+# emmeans::emmeans(Mod.SelfOpinion, pairwise ~ Party:Pol)
+```
+
+**Personal Questions text: `Personal_1` is "lmfield1 is important to me." `Personal_2` is "I am confident in my position on lmfield1." `Personal_3` is "there is a morally right and wrong position to hold about lmfield1."**
+
+> ***Contrary*** to our hypothesis, we found that only `Personal_3` ("there is a morally right and wrong position to hold about lmfield1") had a significant interaction between `Pol` and `Party`, with b = -0.353, t(138) = -2.60, p = .01.
+
+```{r}
+#| message: false
+#| warning: false
+#| echo: false
+
+#Personal_1
+# sjPlot::plot_model(Mod.Personal_1, title = "Personal_1", colors = c("black", "black"))
+sjPlot::plot_model(Mod.Personal_1, type = "pred", terms = c("Pol", "Party"), title = "No Significant Differences In Perceived Importance of \nPolarized and Non-Polarized Issues", axis.title = c("Issue Polarization", "Perceived Importance"), colors = c("#083A90", "#DE0100")) +
+  scale_x_continuous(breaks = c(0, 1), labels = c("Non-Polarized", "Polarized"))
+# emmeans::emmeans(Mod.Personal_1, pairwise ~ Party:Pol)
+
+#Personal_2
+#strong predicted positive effects, no significant effects
+# sjPlot::plot_model(Mod.Personal_2, title = "Personal_2", colors = c("black", "black"))
+sjPlot::plot_model(Mod.Personal_2, type = "pred", terms = c("Pol", "Party"), title = "No Significant Differences In Position Confidence \nRegarding Polarized and Non-Polarized Issues", axis.title = c("Issue Polarization", "Confidence"), colors = c("#083A90", "#DE0100")) +
+  scale_x_continuous(breaks = c(0, 1), labels = c("Non-Polarized", "Polarized"))
+# emmeans::emmeans(Mod.Personal_2, pairwise ~ Party:Pol)
+
+#Personal_3
+#strong predicted positive effects, no significant effects (only marginal)
+# sjPlot::plot_model(Mod.Personal_3, title = "Personal_3", colors = c("black", "black"))
+sjPlot::plot_model(Mod.Personal_3, type = "pred", terms = c("Pol", "Party"), title = "Democrats But Not Republicans Have Greater Moralization of Polarized Issues", axis.title = c("Issue Polarization", "Issue Moralization"), colors = c("#083A90", "#DE0100")) +
+  scale_x_continuous(breaks = c(0, 1), labels = c("Non-Polarized", "Polarized"))
+# emmeans::emmeans(Mod.Personal_3, pairwise ~ Party:Pol)
+```
+
+**`DemPartyID` and `RepPartyID` Questions: "Suppose you meet a person for the first time. If you learned that this person supported lmfield2, how confident would you be about their support for the \[Democratic/Republican\] Party?"**
+
+> Largely in line with our hypotheses, we found `Pol` was significant in expected directions for `DemPartyId` (b = -.767, t(24.10) = -5.35, p \< .001) and `RepPartyId` (b = 1.17, t(26.35) = 6.31, p \< .001). This suggests that individuals make more confident inference of others' partisan identities when provided with their positions on polarized issues vs. when provided with their positions on non-polarized issues.
+
+```{r}
+#| message: false
+#| warning: false
+#| echo: false
+
+#DemPartyID
+# sjPlot::plot_model(Mod.DemPartyID, title = "DemPartyID", colors = c("black", "black"))
+sjPlot::plot_model(Mod.DemPartyID, type = "pred", terms = c("Pol", "Party"), title = "Democrats and Republicans Less Confident Someone is Democrat \nGiven Pro-Republican Position On Polarized Issue", axis.title = c("Issue Polarization", "Confidence (Democrat)"), colors = c("#083A90", "#DE0100")) +
+  scale_x_continuous(breaks = c(0, 1), labels = c("Non-Polarized", "Polarized"))
+# emmeans::emmeans(Mod.DemPartyID, pairwise ~ Party:Pol)
+
+#RepPartyID
+# sjPlot::plot_model(Mod.RepPartyID, title = "RepPartyID", colors = c("black", "black"))
+sjPlot::plot_model(Mod.RepPartyID, type = "pred", terms = c("Pol", "Party"), title = "Democrats and Republicans More Confident Someone is Republican \nGiven Pro-Republican Position On Polarized Issue", axis.title = c("Issue Polarization", "Confidence (Republican)"),  colors = c("#083A90", "#DE0100")) +
+  scale_x_continuous(breaks = c(0, 1), labels = c("Non-Polarized", "Polarized"))
+# emmeans::emmeans(Mod.RepPartyID, pairwise ~ Party:Pol)
+```
+**`DemUpset` and `RepUpset`**
+
+> On average, Democrats were significantly more upset in reaction to a hypothetical person claiming to be a Democrat but holding a position associated with Republicans on a polarized topic than on a non-polarized topic (b = -0.889, t(21) = -4.248, p < .001), which is in line with our hypothesis. However, contrary to our hypothesis, Republicans were also more upset in reaction to a hypothetical person claiming to be a Republican but holding a position associated with Democrats on a polarized topic than on a non-polarized topic, though this effect did not quite reach significance (b = -0.189, t(24.7) = -1.905, p = .068).
+
+`DemUpset`
+
+```{r}
+#| message: false
+#| warning: false
+#| echo: false
+
+sjPlot::plot_model(Mod.DemUpset, type = "pred", terms = c("Pol"), title = "Democrat upset regarding polarized vs. non-polarized issues", axis.title = c("Issue Polarization", "Upset (Democrat)"), colors = c("#083A90")) +
+  scale_x_continuous(breaks = c(0, 1), labels = c("Non-Polarized", "Polarized"))
+```
+
+```{r}
+#| message: false
+#| warning: false
+#| echo: false
+#| results: "hide"
+#| fig.keep: "none"
+
+summary(Mod.DemUpset)
+emmeans::emmeans(Mod.DemUpset, pairwise ~ Pol)
+```
+
+`RepUpset`
+
+```{r}
+#| message: false
+#| warning: false
+#| echo: false
+
+sjPlot::plot_model(Mod.RepUpset, type = "pred", terms = c("Pol"), title = "Republican upset regarding polarized vs. non-polarized issues", axis.title = c("Issue Polarization", "Upset (Republican)"),  colors = c("#DE0100")) +
+  scale_x_continuous(breaks = c(0, 1), labels = c("Non-Polarized", "Polarized"))
+```
+
+```{r}
+#| message: false
+#| warning: false
+#| echo: false
+#| results: "hide"
+#| fig.keep: "none"
+
+summary(Mod.RepUpset)
+emmeans::emmeans(Mod.RepUpset, pairwise ~ Pol)
+```
+
+**`Thermometer` Question: "Suppose you meet a person for the first time. If you learned that this person supported lmfield2, how would you feel about them? Ratings between 50 degrees and 100 degrees mean that you feel favorable and warm toward them. Ratings between 0 degrees and 50 degrees mean that you don’t feel favorable and that you don’t care too much for them. You would rate them at the 50 degrees mark if you don’t feel particularly warm or cold toward them."**
+
+> In line with our hypotheses, there is a significant interaction between `Pol` and `Party` with b = 18.02, t(137.29) = 6.45, p \< .001. Democratic ratings decreased from the nonpolarized to the polarized conditions (see emmeans contrasts), with b = 21.04, t(20.9) = 4.71, p \< .001; however, ***unexpectedly***, Republican ratings decreased as well, albeit nonsignificantly with b = 3.03, t(29.9) = 0.616, p = .926.
+
+```{r}
+#| message: false
+#| warning: false
+#| echo: false
+
+# Thermometer_1
+# sjPlot::plot_model(Mod.Thermometer_1, colors = c("black", "black"))
+sjPlot::plot_model(Mod.Thermometer_1, type = "pred", terms = c("Pol", "Party"), title = "Support for Republican Position Associated With \nDecrease in Democratic Warmth Ratings", axis.title = c("Issue Polarization", "Thermometer Rating"), colors = c("#083A90", "#DE0100")) +
+  scale_x_continuous(breaks = c(0, 1), labels = c("Non-Polarized", "Polarized"))
+# emmeans::emmeans(Mod.Thermometer_1, pairwise ~ Party:Pol)
+```
+
+**`GiniDem`, `MeanDem`, `GiniRep`, and `MeanRep` are all statistics based on the `DemDist` and `RepDist` items, drawn from the two versions of this question:**
+
+**"If 20 \[Democrats/Republicans\] were asked their opinion about lmfield2, how do you think each would respond? Put a number next to each option to indicate how many of these 20 people you think would agree or disagree that lmfield3. Remember that the total must add up to 20."**
+
+The gini statistics measure the inequality of binning (e.g., highest gini indicates all 20 people were placed in one bin, lowest gini indicates all bins were assigned equal number of people). The mean statistics indicate the average bin chosen for \[Democrats/Republicans\].
+
+> There were no significant differences between Democrat and Republican perceptions of diversity of opinions among Democrats whether or not the issue was polarized.
+
+```{r}
+#| message: false
+#| warning: false
+#| echo: false
+
+#GiniDem
+# sjPlot::plot_model(Mod.GiniDem, title = "GiniDem", colors = c("black", "black"))
+sjPlot::plot_model(Mod.GiniDem, type = "pred", terms = c("Pol", "Party"), title = "Participants anticipate Democrats respond more homogeneously\nin polarized condition", axis.title = c("Issue Polarization", "Gini Coefficient"), colors = c("#083A90", "#DE0100")) +
+  scale_x_continuous(breaks = c(0, 1), labels = c("Non-Polarized", "Polarized"))
+emmeans::contrast(emmeans::emmeans(Mod.GiniDem, ~ Party*Pol), interaction = "pairwise")
+```
+
+> In line with our hypotheses, the mean bin score when rating 20 hypothetical Democrats was lower when the topic was polarized vs. when it was non-polarized; with b = -1.02, t(22.73) = -5.53, p \< .001.
+
+```{r}
+#| message: false
+#| warning: false
+#| echo: false
+#| results: "hide"
+#| fig.keep: "none"
+
+#MeanDem
+# sjPlot::plot_model(Mod.MeanDem, title = "MeanDem", colors = c("black", "black"))
+sjPlot::plot_model(Mod.MeanDem, type = "pred", terms = c("Pol", "Party"), title = "Participants anticipate Democrats disagree with Republican positions", axis.title = c("Polarization Condition", "Anticipated Agreement (Democrats)"), colors = c("#083A90", "#DE0100")) +
+  scale_x_continuous(breaks = c(0, 1), labels = c("Non-Polarized", "Polarized"))
+emmeans::emmeans(Mod.MeanDem, pairwise ~ Party:Pol)
+```
+
+> ***Contrary*** to our hypotheses, the difference between Democratic ratings of heterogeneity of Republican opinions on polarized topics vs. non-polarized topics was significantly greater than the difference between Republican ratings of heterogeneity of Republican opinions on polarized topics vs. non-polarized topics, which is the exact opposite of what we hypothesized.
+
+```{r}
+#| message: false
+#| warning: false
+#| echo: false
+
+#GiniRep
+# sjPlot::plot_model(Mod.GiniRep, title = "GiniRep", colors = c("black", "black"))
+sjPlot::plot_model(Mod.GiniRep, type = "pred", terms = c("Pol", "Party"), title = "Participants anticipate Republicans respond more heterogeneously\nin polarized condition", axis.title = c("Polarization Condition", "Gini"), colors = c("#083A90", "#DE0100")) +
+  scale_x_continuous(breaks = c(0, 1), labels = c("Non-Polarized", "Polarized"))
+emmeans::contrast(emmeans::emmeans(Mod.GiniRep, ~ Party*Pol), interaction = "pairwise")
+```
+
+> In line with our hypotheses, the mean bin score when rating 20 hypothetical Republicans was higher when the topic was polarized vs. when it was non-polarized; with b = 0.874, t(31.13) = 6.58, p \< .001. Note (see emmeans conditions) that Republican respondents showed no significant difference between conditions with b = -0.303, t(73.8) = -1.76, p = .30
+
+```{r}
+#| message: false
+#| warning: false
+#| echo: false
+#| results: "hide"
+#| fig.keep: "none"
+
+#MeanRep
+# sjPlot::plot_model(Mod.MeanRep, title = "MeanRep", colors = c("black", "black"))
+sjPlot::plot_model(Mod.MeanRep, type = "pred", terms = c("Pol", "Party"), title = "Participants anticipate Republicans agree with Republican positions", axis.title = c("Polarization Condition", "Anticipated Agreement (Republicans)"), colors = c("#083A90", "#DE0100")) +
+  scale_x_continuous(breaks = c(0, 1), labels = c("Non-Polarized", "Polarized"))
+# emmeans::emmeans(Mod.MeanRep, pairwise ~ Party:Pol)
+```
+
+## Discussion
+
+While the results of this pilot were encouraging, we identified two substantial issues. First, there were some partisan asymmetries. Democrats were significantly more upset in the polarized condition (vs. the non-polarized condition) of `DemUpset`, but Republicans were only *non-significantly* more upset in the polarized condition (vs. non-polarized condition) of `RepUpset`. And although `SelfOpinion` and `Thermometer_1` both found significant interactions in expected directions, in both cases Republicans had nonsignificantly lower mean responses in the polarized condition than the non-polarized condition, which was contrary to our expectations. The items measuring the homogeneity and mean binning of 20 hypothetical partisans had some expected results and some unexpected ones, but overall did not result in a theoretically sound pattern. These asymmetries led us to hypothesize that participants might have been affected by the fact that agreement, warmth, and other positive attributes were always equivalent to holding the Republican position on an issue. This motivated the subsequent pilot study.
+
+# Pilot 2
+
+## Methods
+
+Pilot 2 was run largely following the same method as the first pilot study, with a few important exceptions. In this pilot, we test this hypothesis by counterbalancing (between subjects) 2 versions of partisan topics. For each topic, one version will be framed in pro-Democrat terms and the other in pro-Republican terms. The asymmetry observed in the results of `SelfOpinion`, `Thermometer_1`, and the distributions of perceived homogeneity may be due, in significant part, to our having worded all partisan topics such that to agree would be to hold a Republican position. We therefore hypothesize that counterbalancing the framing will eliminate these asymmetries.
+
+With the addition of counterbalanced framing, the models in Pilot 2 follow the format:
+$$DV = Pol*Party*Framing+(Party|Topic)+(Pol|ID)$$
+In our preregistration, we had planned to run a fully-powered study with N = 500 participants. However, cost constraints meant that we did not have the funds to run that number of participants through the number of topics as we had originally planned. We therefore reduced our sample size to N = 100 participants and reduced our topic pool from 20 topics to 14 topics. A post-hoc power analysis found that...
+
+The topics we kept for Pilot 2 are listed in Table 3.
+
+Table 3
+
+| Topic Number | Polarization | Topic | Democrat position (short) | Republican position (short) | Democrat position (long) | Republican position (long) |
+|--------------|-------|------------|------------|---------------|---------------|
+| 21 | 0 | mobile data | allowing the sale of mobile consumer data | banning the sale of mobile consumer data | consumers voluntarily provide data to their mobile phone carriers, and carriers should be allowed to sell this data | mobile phone carriers should be prohibited from selling customers' data, because this sale is an invasion of privacy |
+| 22 | 0 | eminent domain | restricting eminent domain | allowing eminent domain | the government should never be allowed to take a citizen's private property, regardless of purpose or compensation | the government should be able to seize private property if the land is needed for a public project (like a highway) and the owner is fairly compensated |
+| 23 | 0 | taxing groceries | allowing taxes on groceries | banning taxes on groceries | groceries are bought and sold like any other good, and the government should be able to tax them | local governments should not be allowed to tax groceries, because basic staples like food should not be made more expensive |
+| 24 | 1 | Social Security | cutting Social Security | maintaining Social Security | the government needs to cut Social Security benefits to reduce spending | the government should not cut Social Security benefits to reduce spending |
+| 26 | 1 | government services | providing fewer government services | providing more government services | the government should provide fewer services, even in areas such as health and education, in order to reduce spending | it is important for the government to provide many more services even if it means an increase in spending |
+| 28 | 1 | getting ahead | letting each person get ahead on their own | government support for people to get ahead | the government should just let each person get ahead on their own | the government should see to it that every person has a job and a good standard of living |
+| 29 | 1 | abortion | prohibiting all abortion | allowing women to choose if they need an abortion | abortion should never be permitted | a woman should always be able to obtain an abortion as a matter of personal choice |
+| 31 | 1 | health insurance | allowing only private health insurance* | allowing government-supported health insurance | medical expenses should be paid by individuals, and through private insurance plans like Blue Cross | there should be a government insurance plan which would cover all medical and hospital expenses for everyone |
+| 32 | 1 | gun sales | make buying a gun easier | make buying a gun harder | the federal government should make it easier for people to buy a gun | the federal government should make it more difficult for people to buy a gun |
+| 33 | 1 | DREAMers | deporting DREAMers | allowing DREAMers to stay in the US | immigrants brought to the U.S. illegally as children should be sent back to where they came from | immigrants brought to the U.S. illegally as children should be allowed to live and work in the U.S. and eventually become citizens |
+| 34 | 1 | same-sex marriage | letting states determine whether they want to allow same-sex marriage | letting any American couple marry, no matter the state in which they live | individual states should be able to determine whether they wish to allow for legally recognized same-sex marriages | all American couples should have the right to marry |
+| 37 | 1 | affirmative action | banning affirmative action in hiring | encouraging affirmative action in hiring | race-based preference in hiring and promotion is wrong because it gives people advantages they haven't earned** | because of past discrimination, certain groups should be given preference in hiring and promotion |
+| 38 | 0 | seatbelt use | deregulating seatbelt use | mandating seatbelt use | drivers should have the ability to drive without their seatbelt on, with no alarms, if they so choose | all cars should have sensors to monitor whether the driver is wearing a seatbelt while the car is in motion in order to save lives |
+| 39 | 0 | student athlete sponsorships | banning student-athlete sponsorships | allowing student athlete sponsorships | paying student-athletes destroys the amateurism that underlies college athletics | student-athletes should be able to be paid for their labor just like any other workers |
+
+```{r}
+#| message: false
+#| warning: false
+#| echo: false
+#| results: "hide"
+
+rm(list = ls())
+path_data <- ""
+
+#read in data
+polarization_df <- read_csv(here::here(path_data, "Polarization Measures Test Pilot 2_July 23.csv"))
+topics <- read_csv("Kenneth Political Topics Coded - From Loop & Merge.csv") |> 
+  dplyr::select(c("Polarization", "Field 1"))
+  
+names(topics)[names(topics) == "Field 1"] <- "Topic"
+
+topics <- topics |>
+  mutate(`Topic Name` = Topic,
+         Topic = c(21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40)) |>
+  filter(!(`Topic` %in% c(25, 27, 30, 35, 36, 40)))
+
+#remove the columns about date, time, response type, etc.
+polarization_df <- polarization_df |>
+  dplyr::select(-c(StartDate:UserLanguage))
+
+#remove rows which contain question content
+polarization_df <- polarization_df[-c(1, 2),]
+
+#code "Framing" and "Party" into numeric values
+polarization_df <- polarization_df |>
+  dplyr::mutate(Framing = dplyr::case_match(Framing,
+                                            "Democratic" ~ 0,
+                                            "Republican" ~ 1)) |>
+  dplyr::mutate(Party = dplyr::case_match(Party,
+                                          "Democratic" ~ 0,
+                                          "Republican" ~ 1))
+
+polarization_df <- polarization_df |>
+  dplyr::mutate(across(is.character, as.numeric))
+
+#generate ID for each participant
+ID <- c(1:nrow(polarization_df))
+polarization_df <- cbind(ID, polarization_df)
+```
+
+```{r}
+#| message: false
+#| warning: false
+#| echo: false
+#| results: "hide"
+
+#Topic 21
+
+polarization_df <- polarization_df |>
+  dplyr::rowwise() |>
+  dplyr::mutate(
+    "21_GiniDemDem" = 
+      Gini(dplyr::c_across(starts_with("21_DemDistDem")), na.rm = TRUE),
+    "21_MeanDemDem" = 
+      weighted.mean(w = c(1, 2, 3, 4, 5), dplyr::c_across(starts_with("21_DemDistDem")), na.rm = TRUE),
+    "21_GiniDemRep" = 
+      Gini(dplyr::c_across(starts_with("21_DemDistRep")), na.rm = TRUE),
+    "21_MeanDemRep" = 
+      weighted.mean(w = c(1, 2, 3, 4, 5), dplyr::c_across(starts_with("21_DemDistRep")), na.rm = TRUE)
+         ) |>
+  ungroup()
+
+polarization_df <- polarization_df |>
+  dplyr::rowwise() |>
+  dplyr::mutate(
+    "21_GiniRepDem" = 
+      Gini(dplyr::c_across(starts_with("21_RepDistDem")), na.rm = TRUE),
+    "21_MeanRepDem" = 
+      weighted.mean(w = c(1, 2, 3, 4, 5), dplyr::c_across(starts_with("21_RepDistDem")), na.rm = TRUE),
+    "21_GiniRepRep" = 
+      Gini(dplyr::c_across(starts_with("21_RepDistRep")), na.rm = TRUE),
+    "21_MeanRepRep" = 
+      weighted.mean(w = c(1, 2, 3, 4, 5), dplyr::c_across(starts_with("21_RepDistRep")), na.rm = TRUE)
+         ) |>
+  ungroup()
+
+#Topic 22
+
+polarization_df <- polarization_df |>
+  dplyr::rowwise() |>
+  dplyr::mutate(
+    "22_GiniDemDem" = 
+      Gini(dplyr::c_across(starts_with("22_DemDistDem")), na.rm = TRUE),
+    "22_MeanDemDem" = 
+      weighted.mean(w = c(1, 2, 3, 4, 5), dplyr::c_across(starts_with("22_DemDistDem")), na.rm = TRUE),
+    "22_GiniDemRep" = 
+      Gini(dplyr::c_across(starts_with("22_DemDistRep")), na.rm = TRUE),
+    "22_MeanDemRep" = 
+      weighted.mean(w = c(1, 2, 3, 4, 5), dplyr::c_across(starts_with("22_DemDistRep")), na.rm = TRUE)
+         ) |>
+  ungroup()
+
+polarization_df <- polarization_df |>
+  dplyr::rowwise() |>
+  dplyr::mutate(
+    "22_GiniRepDem" = 
+      Gini(dplyr::c_across(starts_with("22_RepDistDem")), na.rm = TRUE),
+    "22_MeanRepDem" = 
+      weighted.mean(w = c(1, 2, 3, 4, 5), dplyr::c_across(starts_with("22_RepDistDem")), na.rm = TRUE),
+    "22_GiniRepRep" = 
+      Gini(dplyr::c_across(starts_with("22_RepDistRep")), na.rm = TRUE),
+    "22_MeanRepRep" = 
+      weighted.mean(w = c(1, 2, 3, 4, 5), dplyr::c_across(starts_with("22_RepDistRep")), na.rm = TRUE)
+         ) |>
+  ungroup()
+
+#Topic 23
+
+polarization_df <- polarization_df |>
+  dplyr::rowwise() |>
+  dplyr::mutate(
+    "23_GiniDemDem" = 
+      Gini(dplyr::c_across(starts_with("23_DemDistDem")), na.rm = TRUE),
+    "23_MeanDemDem" = 
+      weighted.mean(w = c(1, 2, 3, 4, 5), dplyr::c_across(starts_with("23_DemDistDem")), na.rm = TRUE),
+    "23_GiniDemRep" = 
+      Gini(dplyr::c_across(starts_with("23_DemDistRep")), na.rm = TRUE),
+    "23_MeanDemRep" = 
+      weighted.mean(w = c(1, 2, 3, 4, 5), dplyr::c_across(starts_with("23_DemDistRep")), na.rm = TRUE)
+         ) |>
+  ungroup()
+
+polarization_df <- polarization_df |>
+  dplyr::rowwise() |>
+  dplyr::mutate(
+    "23_GiniRepDem" = 
+      Gini(dplyr::c_across(starts_with("23_RepDistDem")), na.rm = TRUE),
+    "23_MeanRepDem" = 
+      weighted.mean(w = c(1, 2, 3, 4, 5), dplyr::c_across(starts_with("23_RepDistDem")), na.rm = TRUE),
+    "23_GiniRepRep" = 
+      Gini(dplyr::c_across(starts_with("23_RepDistRep")), na.rm = TRUE),
+    "23_MeanRepRep" = 
+      weighted.mean(w = c(1, 2, 3, 4, 5), dplyr::c_across(starts_with("23_RepDistRep")), na.rm = TRUE)
+         ) |>
+  ungroup()
+
+#Topic 24
+
+polarization_df <- polarization_df |>
+  dplyr::rowwise() |>
+  dplyr::mutate(
+    "24_GiniDemDem" = 
+      Gini(dplyr::c_across(starts_with("24_DemDistDem")), na.rm = TRUE),
+    "24_MeanDemDem" = 
+      weighted.mean(w = c(1, 2, 3, 4, 5), dplyr::c_across(starts_with("24_DemDistDem")), na.rm = TRUE),
+    "24_GiniDemRep" = 
+      Gini(dplyr::c_across(starts_with("24_DemDistRep")), na.rm = TRUE),
+    "24_MeanDemRep" = 
+      weighted.mean(w = c(1, 2, 3, 4, 5), dplyr::c_across(starts_with("24_DemDistRep")), na.rm = TRUE)
+         ) |>
+  ungroup()
+
+polarization_df <- polarization_df |>
+  dplyr::rowwise() |>
+  dplyr::mutate(
+    "24_GiniRepDem" = 
+      Gini(dplyr::c_across(starts_with("24_RepDistDem")), na.rm = TRUE),
+    "24_MeanRepDem" = 
+      weighted.mean(w = c(1, 2, 3, 4, 5), dplyr::c_across(starts_with("24_RepDistDem")), na.rm = TRUE),
+    "24_GiniRepRep" = 
+      Gini(dplyr::c_across(starts_with("24_RepDistRep")), na.rm = TRUE),
+    "24_MeanRepRep" = 
+      weighted.mean(w = c(1, 2, 3, 4, 5), dplyr::c_across(starts_with("24_RepDistRep")), na.rm = TRUE)
+         ) |>
+  ungroup()
+
+#Topic 25
+
+# polarization_df <- polarization_df |>
+#   dplyr::rowwise() |>
+#   dplyr::mutate(
+#     "25_GiniDemDem" = 
+#       Gini(dplyr::c_across(starts_with("25_DemDistDem")), na.rm = TRUE),
+#     "25_MeanDemDem" = 
+#       weighted.mean(w = c(1, 2, 3, 4, 5), dplyr::c_across(starts_with("25_DemDistDem")), na.rm = TRUE),
+#     "25_GiniDemRep" = 
+#       Gini(dplyr::c_across(starts_with("25_DemDistRep")), na.rm = TRUE),
+#     "25_MeanDemRep" = 
+#       weighted.mean(w = c(1, 2, 3, 4, 5), dplyr::c_across(starts_with("25_DemDistRep")), na.rm = TRUE)
+#          ) |>
+#   ungroup()
+# 
+# polarization_df <- polarization_df |>
+#   dplyr::rowwise() |>
+#   dplyr::mutate(
+#     "25_GiniRepDem" = 
+#       Gini(dplyr::c_across(starts_with("25_RepDistDem")), na.rm = TRUE),
+#     "25_MeanRepDem" = 
+#       weighted.mean(w = c(1, 2, 3, 4, 5), dplyr::c_across(starts_with("25_RepDistDem")), na.rm = TRUE),
+#     "25_GiniRepRep" = 
+#       Gini(dplyr::c_across(starts_with("25_RepDistRep")), na.rm = TRUE),
+#     "25_MeanRepRep" = 
+#       weighted.mean(w = c(1, 2, 3, 4, 5), dplyr::c_across(starts_with("25_RepDistRep")), na.rm = TRUE)
+#          ) |>
+#   ungroup()
+
+#Topic 26
+
+polarization_df <- polarization_df |>
+  dplyr::rowwise() |>
+  dplyr::mutate(
+    "26_GiniDemDem" = 
+      Gini(dplyr::c_across(starts_with("26_DemDistDem")), na.rm = TRUE),
+    "26_MeanDemDem" = 
+      weighted.mean(w = c(1, 2, 3, 4, 5), dplyr::c_across(starts_with("26_DemDistDem")), na.rm = TRUE),
+    "26_GiniDemRep" = 
+      Gini(dplyr::c_across(starts_with("26_DemDistRep")), na.rm = TRUE),
+    "26_MeanDemRep" = 
+      weighted.mean(w = c(1, 2, 3, 4, 5), dplyr::c_across(starts_with("26_DemDistRep")), na.rm = TRUE)
+         ) |>
+  ungroup()
+
+polarization_df <- polarization_df |>
+  dplyr::rowwise() |>
+  dplyr::mutate(
+    "26_GiniRepDem" = 
+      Gini(dplyr::c_across(starts_with("26_RepDistDem")), na.rm = TRUE),
+    "26_MeanRepDem" = 
+      weighted.mean(w = c(1, 2, 3, 4, 5), dplyr::c_across(starts_with("26_RepDistDem")), na.rm = TRUE),
+    "26_GiniRepRep" = 
+      Gini(dplyr::c_across(starts_with("26_RepDistRep")), na.rm = TRUE),
+    "26_MeanRepRep" = 
+      weighted.mean(w = c(1, 2, 3, 4, 5), dplyr::c_across(starts_with("26_RepDistRep")), na.rm = TRUE)
+         ) |>
+  ungroup()
+
+#Topic 27
+
+# polarization_df <- polarization_df |>
+#   dplyr::rowwise() |>
+#   dplyr::mutate(
+#     "27_GiniDemDem" = 
+#       Gini(dplyr::c_across(starts_with("27_DemDistDem")), na.rm = TRUE),
+#     "27_MeanDemDem" = 
+#       weighted.mean(w = c(1, 2, 3, 4, 5), dplyr::c_across(starts_with("27_DemDistDem")), na.rm = TRUE),
+#     "27_GiniDemRep" = 
+#       Gini(dplyr::c_across(starts_with("27_DemDistRep")), na.rm = TRUE),
+#     "27_MeanDemRep" = 
+#       weighted.mean(w = c(1, 2, 3, 4, 5), dplyr::c_across(starts_with("27_DemDistRep")), na.rm = TRUE)
+#          ) |>
+#   ungroup()
+# 
+# polarization_df <- polarization_df |>
+#   dplyr::rowwise() |>
+#   dplyr::mutate(
+#     "27_GiniRepDem" = 
+#       Gini(dplyr::c_across(starts_with("27_RepDistDem")), na.rm = TRUE),
+#     "27_MeanRepDem" = 
+#       weighted.mean(w = c(1, 2, 3, 4, 5), dplyr::c_across(starts_with("27_RepDistDem")), na.rm = TRUE),
+#     "27_GiniRepRep" = 
+#       Gini(dplyr::c_across(starts_with("27_RepDistRep")), na.rm = TRUE),
+#     "27_MeanRepRep" = 
+#       weighted.mean(w = c(1, 2, 3, 4, 5), dplyr::c_across(starts_with("27_RepDistRep")), na.rm = TRUE)
+#          ) |>
+#   ungroup()
+
+#Topic 28
+
+polarization_df <- polarization_df |>
+  dplyr::rowwise() |>
+  dplyr::mutate(
+    "28_GiniDemDem" = 
+      Gini(dplyr::c_across(starts_with("28_DemDistDem")), na.rm = TRUE),
+    "28_MeanDemDem" = 
+      weighted.mean(w = c(1, 2, 3, 4, 5), dplyr::c_across(starts_with("28_DemDistDem")), na.rm = TRUE),
+    "28_GiniDemRep" = 
+      Gini(dplyr::c_across(starts_with("28_DemDistRep")), na.rm = TRUE),
+    "28_MeanDemRep" = 
+      weighted.mean(w = c(1, 2, 3, 4, 5), dplyr::c_across(starts_with("28_DemDistRep")), na.rm = TRUE)
+         ) |>
+  ungroup()
+
+polarization_df <- polarization_df |>
+  dplyr::rowwise() |>
+  dplyr::mutate(
+    "28_GiniRepDem" = 
+      Gini(dplyr::c_across(starts_with("28_RepDistDem")), na.rm = TRUE),
+    "28_MeanRepDem" = 
+      weighted.mean(w = c(1, 2, 3, 4, 5), dplyr::c_across(starts_with("28_RepDistDem")), na.rm = TRUE),
+    "28_GiniRepRep" = 
+      Gini(dplyr::c_across(starts_with("28_RepDistRep")), na.rm = TRUE),
+    "28_MeanRepRep" = 
+      weighted.mean(w = c(1, 2, 3, 4, 5), dplyr::c_across(starts_with("28_RepDistRep")), na.rm = TRUE)
+         ) |>
+  ungroup()
+
+#Topic 29
+
+polarization_df <- polarization_df |>
+  dplyr::rowwise() |>
+  dplyr::mutate(
+    "29_GiniDemDem" = 
+      Gini(dplyr::c_across(starts_with("29_DemDistDem")), na.rm = TRUE),
+    "29_MeanDemDem" = 
+      weighted.mean(w = c(1, 2, 3, 4, 5), dplyr::c_across(starts_with("29_DemDistDem")), na.rm = TRUE),
+    "29_GiniDemRep" = 
+      Gini(dplyr::c_across(starts_with("29_DemDistRep")), na.rm = TRUE),
+    "29_MeanDemRep" = 
+      weighted.mean(w = c(1, 2, 3, 4, 5), dplyr::c_across(starts_with("29_DemDistRep")), na.rm = TRUE)
+         ) |>
+  ungroup()
+
+polarization_df <- polarization_df |>
+  dplyr::rowwise() |>
+  dplyr::mutate(
+    "29_GiniRepDem" = 
+      Gini(dplyr::c_across(starts_with("29_RepDistDem")), na.rm = TRUE),
+    "29_MeanRepDem" = 
+      weighted.mean(w = c(1, 2, 3, 4, 5), dplyr::c_across(starts_with("29_RepDistDem")), na.rm = TRUE),
+    "29_GiniRepRep" = 
+      Gini(dplyr::c_across(starts_with("29_RepDistRep")), na.rm = TRUE),
+    "29_MeanRepRep" = 
+      weighted.mean(w = c(1, 2, 3, 4, 5), dplyr::c_across(starts_with("29_RepDistRep")), na.rm = TRUE)
+         ) |>
+  ungroup()
+
+#Topic 30
+
+# polarization_df <- polarization_df |>
+#   dplyr::rowwise() |>
+#   dplyr::mutate(
+#     "30_GiniDemDem" = 
+#       Gini(dplyr::c_across(starts_with("30_DemDistDem")), na.rm = TRUE),
+#     "30_MeanDemDem" = 
+#       weighted.mean(w = c(1, 2, 3, 4, 5), dplyr::c_across(starts_with("30_DemDistDem")), na.rm = TRUE),
+#     "30_GiniDemRep" = 
+#       Gini(dplyr::c_across(starts_with("30_DemDistRep")), na.rm = TRUE),
+#     "30_MeanDemRep" = 
+#       weighted.mean(w = c(1, 2, 3, 4, 5), dplyr::c_across(starts_with("30_DemDistRep")), na.rm = TRUE)
+#          ) |>
+#   ungroup()
+# 
+# polarization_df <- polarization_df |>
+#   dplyr::rowwise() |>
+#   dplyr::mutate(
+#     "30_GiniRepDem" = 
+#       Gini(dplyr::c_across(starts_with("30_RepDistDem")), na.rm = TRUE),
+#     "30_MeanRepDem" = 
+#       weighted.mean(w = c(1, 2, 3, 4, 5), dplyr::c_across(starts_with("30_RepDistDem")), na.rm = TRUE),
+#     "30_GiniRepRep" = 
+#       Gini(dplyr::c_across(starts_with("30_RepDistRep")), na.rm = TRUE),
+#     "30_MeanRepRep" = 
+#       weighted.mean(w = c(1, 2, 3, 4, 5), dplyr::c_across(starts_with("30_RepDistRep")), na.rm = TRUE)
+#          ) |>
+#   ungroup()
+
+#Topic 31
+
+polarization_df <- polarization_df |>
+  dplyr::rowwise() |>
+  dplyr::mutate(
+    "31_GiniDemDem" = 
+      Gini(dplyr::c_across(starts_with("31_DemDistDem")), na.rm = TRUE),
+    "31_MeanDemDem" = 
+      weighted.mean(w = c(1, 2, 3, 4, 5), dplyr::c_across(starts_with("31_DemDistDem")), na.rm = TRUE),
+    "31_GiniDemRep" = 
+      Gini(dplyr::c_across(starts_with("31_DemDistRep")), na.rm = TRUE),
+    "31_MeanDemRep" = 
+      weighted.mean(w = c(1, 2, 3, 4, 5), dplyr::c_across(starts_with("31_DemDistRep")), na.rm = TRUE)
+         ) |>
+  ungroup()
+
+polarization_df <- polarization_df |>
+  dplyr::rowwise() |>
+  dplyr::mutate(
+    "31_GiniRepDem" = 
+      Gini(dplyr::c_across(starts_with("31_RepDistDem")), na.rm = TRUE),
+    "31_MeanRepDem" = 
+      weighted.mean(w = c(1, 2, 3, 4, 5), dplyr::c_across(starts_with("31_RepDistDem")), na.rm = TRUE),
+    "31_GiniRepRep" = 
+      Gini(dplyr::c_across(starts_with("31_RepDistRep")), na.rm = TRUE),
+    "31_MeanRepRep" = 
+      weighted.mean(w = c(1, 2, 3, 4, 5), dplyr::c_across(starts_with("31_RepDistRep")), na.rm = TRUE)
+         ) |>
+  ungroup()
+
+#Topic 32
+
+polarization_df <- polarization_df |>
+  dplyr::rowwise() |>
+  dplyr::mutate(
+    "32_GiniDemDem" = 
+      Gini(dplyr::c_across(starts_with("32_DemDistDem")), na.rm = TRUE),
+    "32_MeanDemDem" = 
+      weighted.mean(w = c(1, 2, 3, 4, 5), dplyr::c_across(starts_with("32_DemDistDem")), na.rm = TRUE),
+    "32_GiniDemRep" = 
+      Gini(dplyr::c_across(starts_with("32_DemDistRep")), na.rm = TRUE),
+    "32_MeanDemRep" = 
+      weighted.mean(w = c(1, 2, 3, 4, 5), dplyr::c_across(starts_with("32_DemDistRep")), na.rm = TRUE)
+         ) |>
+  ungroup()
+
+polarization_df <- polarization_df |>
+  dplyr::rowwise() |>
+  dplyr::mutate(
+    "32_GiniRepDem" = 
+      Gini(dplyr::c_across(starts_with("32_RepDistDem")), na.rm = TRUE),
+    "32_MeanRepDem" = 
+      weighted.mean(w = c(1, 2, 3, 4, 5), dplyr::c_across(starts_with("32_RepDistDem")), na.rm = TRUE),
+    "32_GiniRepRep" = 
+      Gini(dplyr::c_across(starts_with("32_RepDistRep")), na.rm = TRUE),
+    "32_MeanRepRep" = 
+      weighted.mean(w = c(1, 2, 3, 4, 5), dplyr::c_across(starts_with("32_RepDistRep")), na.rm = TRUE)
+         ) |>
+  ungroup()
+
+#Topic 33
+
+polarization_df <- polarization_df |>
+  dplyr::rowwise() |>
+  dplyr::mutate(
+    "33_GiniDemDem" = 
+      Gini(dplyr::c_across(starts_with("33_DemDistDem")), na.rm = TRUE),
+    "33_MeanDemDem" = 
+      weighted.mean(w = c(1, 2, 3, 4, 5), dplyr::c_across(starts_with("33_DemDistDem")), na.rm = TRUE),
+    "33_GiniDemRep" = 
+      Gini(dplyr::c_across(starts_with("33_DemDistRep")), na.rm = TRUE),
+    "33_MeanDemRep" = 
+      weighted.mean(w = c(1, 2, 3, 4, 5), dplyr::c_across(starts_with("33_DemDistRep")), na.rm = TRUE)
+         ) |>
+  ungroup()
+
+polarization_df <- polarization_df |>
+  dplyr::rowwise() |>
+  dplyr::mutate(
+    "33_GiniRepDem" = 
+      Gini(dplyr::c_across(starts_with("33_RepDistDem")), na.rm = TRUE),
+    "33_MeanRepDem" = 
+      weighted.mean(w = c(1, 2, 3, 4, 5), dplyr::c_across(starts_with("33_RepDistDem")), na.rm = TRUE),
+    "33_GiniRepRep" = 
+      Gini(dplyr::c_across(starts_with("33_RepDistRep")), na.rm = TRUE),
+    "33_MeanRepRep" = 
+      weighted.mean(w = c(1, 2, 3, 4, 5), dplyr::c_across(starts_with("33_RepDistRep")), na.rm = TRUE)
+         ) |>
+  ungroup()
+
+#Topic 34
+
+polarization_df <- polarization_df |>
+  dplyr::rowwise() |>
+  dplyr::mutate(
+    "34_GiniDemDem" = 
+      Gini(dplyr::c_across(starts_with("34_DemDistDem")), na.rm = TRUE),
+    "34_MeanDemDem" = 
+      weighted.mean(w = c(1, 2, 3, 4, 5), dplyr::c_across(starts_with("34_DemDistDem")), na.rm = TRUE),
+    "34_GiniDemRep" = 
+      Gini(dplyr::c_across(starts_with("34_DemDistRep")), na.rm = TRUE),
+    "34_MeanDemRep" = 
+      weighted.mean(w = c(1, 2, 3, 4, 5), dplyr::c_across(starts_with("34_DemDistRep")), na.rm = TRUE)
+         ) |>
+  ungroup()
+
+polarization_df <- polarization_df |>
+  dplyr::rowwise() |>
+  dplyr::mutate(
+    "34_GiniRepDem" = 
+      Gini(dplyr::c_across(starts_with("34_RepDistDem")), na.rm = TRUE),
+    "34_MeanRepDem" = 
+      weighted.mean(w = c(1, 2, 3, 4, 5), dplyr::c_across(starts_with("34_RepDistDem")), na.rm = TRUE),
+    "34_GiniRepRep" = 
+      Gini(dplyr::c_across(starts_with("34_RepDistRep")), na.rm = TRUE),
+    "34_MeanRepRep" = 
+      weighted.mean(w = c(1, 2, 3, 4, 5), dplyr::c_across(starts_with("34_RepDistRep")), na.rm = TRUE)
+         ) |>
+  ungroup()
+
+#Topic 35
+
+# polarization_df <- polarization_df |>
+#   dplyr::rowwise() |>
+#   dplyr::mutate(
+#     "35_GiniDemDem" = 
+#       Gini(dplyr::c_across(starts_with("35_DemDistDem")), na.rm = TRUE),
+#     "35_MeanDemDem" = 
+#       weighted.mean(w = c(1, 2, 3, 4, 5), dplyr::c_across(starts_with("35_DemDistDem")), na.rm = TRUE),
+#     "35_GiniDemRep" = 
+#       Gini(dplyr::c_across(starts_with("35_DemDistRep")), na.rm = TRUE),
+#     "35_MeanDemRep" = 
+#       weighted.mean(w = c(1, 2, 3, 4, 5), dplyr::c_across(starts_with("35_DemDistRep")), na.rm = TRUE)
+#          ) |>
+#   ungroup()
+# 
+# polarization_df <- polarization_df |>
+#   dplyr::rowwise() |>
+#   dplyr::mutate(
+#     "35_GiniRepDem" = 
+#       Gini(dplyr::c_across(starts_with("35_RepDistDem")), na.rm = TRUE),
+#     "35_MeanRepDem" = 
+#       weighted.mean(w = c(1, 2, 3, 4, 5), dplyr::c_across(starts_with("35_RepDistDem")), na.rm = TRUE),
+#     "35_GiniRepRep" = 
+#       Gini(dplyr::c_across(starts_with("35_RepDistRep")), na.rm = TRUE),
+#     "35_MeanRepRep" = 
+#       weighted.mean(w = c(1, 2, 3, 4, 5), dplyr::c_across(starts_with("35_RepDistRep")), na.rm = TRUE)
+#          ) |>
+#   ungroup()
+
+#Topic 36
+
+# polarization_df <- polarization_df |>
+#   dplyr::rowwise() |>
+#   dplyr::mutate(
+#     "36_GiniDemDem" = 
+#       Gini(dplyr::c_across(starts_with("36_DemDistDem")), na.rm = TRUE),
+#     "36_MeanDemDem" = 
+#       weighted.mean(w = c(1, 2, 3, 4, 5), dplyr::c_across(starts_with("36_DemDistDem")), na.rm = TRUE),
+#     "36_GiniDemRep" = 
+#       Gini(dplyr::c_across(starts_with("36_DemDistRep")), na.rm = TRUE),
+#     "36_MeanDemRep" = 
+#       weighted.mean(w = c(1, 2, 3, 4, 5), dplyr::c_across(starts_with("36_DemDistRep")), na.rm = TRUE)
+#          ) |>
+#   ungroup()
+# 
+# polarization_df <- polarization_df |>
+#   dplyr::rowwise() |>
+#   dplyr::mutate(
+#     "36_GiniRepDem" = 
+#       Gini(dplyr::c_across(starts_with("36_RepDistDem")), na.rm = TRUE),
+#     "36_MeanRepDem" = 
+#       weighted.mean(w = c(1, 2, 3, 4, 5), dplyr::c_across(starts_with("36_RepDistDem")), na.rm = TRUE),
+#     "36_GiniRepRep" = 
+#       Gini(dplyr::c_across(starts_with("36_RepDistRep")), na.rm = TRUE),
+#     "36_MeanRepRep" = 
+#       weighted.mean(w = c(1, 2, 3, 4, 5), dplyr::c_across(starts_with("36_RepDistRep")), na.rm = TRUE)
+#          ) |>
+#   ungroup()
+
+#Topic 37
+
+polarization_df <- polarization_df |>
+  dplyr::rowwise() |>
+  dplyr::mutate(
+    "37_GiniDemDem" = 
+      Gini(dplyr::c_across(starts_with("37_DemDistDem")), na.rm = TRUE),
+    "37_MeanDemDem" = 
+      weighted.mean(w = c(1, 2, 3, 4, 5), dplyr::c_across(starts_with("37_DemDistDem")), na.rm = TRUE),
+    "37_GiniDemRep" = 
+      Gini(dplyr::c_across(starts_with("37_DemDistRep")), na.rm = TRUE),
+    "37_MeanDemRep" = 
+      weighted.mean(w = c(1, 2, 3, 4, 5), dplyr::c_across(starts_with("37_DemDistRep")), na.rm = TRUE)
+         ) |>
+  ungroup()
+
+polarization_df <- polarization_df |>
+  dplyr::rowwise() |>
+  dplyr::mutate(
+    "37_GiniRepDem" = 
+      Gini(dplyr::c_across(starts_with("37_RepDistDem")), na.rm = TRUE),
+    "37_MeanRepDem" = 
+      weighted.mean(w = c(1, 2, 3, 4, 5), dplyr::c_across(starts_with("37_RepDistDem")), na.rm = TRUE),
+    "37_GiniRepRep" = 
+      Gini(dplyr::c_across(starts_with("37_RepDistRep")), na.rm = TRUE),
+    "37_MeanRepRep" = 
+      weighted.mean(w = c(1, 2, 3, 4, 5), dplyr::c_across(starts_with("37_RepDistRep")), na.rm = TRUE)
+         ) |>
+  ungroup()
+
+#Topic 38
+
+polarization_df <- polarization_df |>
+  dplyr::rowwise() |>
+  dplyr::mutate(
+    "38_GiniDemDem" = 
+      Gini(dplyr::c_across(starts_with("38_DemDistDem")), na.rm = TRUE),
+    "38_MeanDemDem" = 
+      weighted.mean(w = c(1, 2, 3, 4, 5), dplyr::c_across(starts_with("38_DemDistDem")), na.rm = TRUE),
+    "38_GiniDemRep" = 
+      Gini(dplyr::c_across(starts_with("38_DemDistRep")), na.rm = TRUE),
+    "38_MeanDemRep" = 
+      weighted.mean(w = c(1, 2, 3, 4, 5), dplyr::c_across(starts_with("38_DemDistRep")), na.rm = TRUE)
+         ) |>
+  ungroup()
+
+polarization_df <- polarization_df |>
+  dplyr::rowwise() |>
+  dplyr::mutate(
+    "38_GiniRepDem" = 
+      Gini(dplyr::c_across(starts_with("38_RepDistDem")), na.rm = TRUE),
+    "38_MeanRepDem" = 
+      weighted.mean(w = c(1, 2, 3, 4, 5), dplyr::c_across(starts_with("38_RepDistDem")), na.rm = TRUE),
+    "38_GiniRepRep" = 
+      Gini(dplyr::c_across(starts_with("38_RepDistRep")), na.rm = TRUE),
+    "38_MeanRepRep" = 
+      weighted.mean(w = c(1, 2, 3, 4, 5), dplyr::c_across(starts_with("38_RepDistRep")), na.rm = TRUE)
+         ) |>
+  ungroup()
+
+#Topic 39
+
+polarization_df <- polarization_df |>
+  dplyr::rowwise() |>
+  dplyr::mutate(
+    "39_GiniDemDem" = 
+      Gini(dplyr::c_across(starts_with("39_DemDistDem")), na.rm = TRUE),
+    "39_MeanDemDem" = 
+      weighted.mean(w = c(1, 2, 3, 4, 5), dplyr::c_across(starts_with("39_DemDistDem")), na.rm = TRUE),
+    "39_GiniDemRep" = 
+      Gini(dplyr::c_across(starts_with("39_DemDistRep")), na.rm = TRUE),
+    "39_MeanDemRep" = 
+      weighted.mean(w = c(1, 2, 3, 4, 5), dplyr::c_across(starts_with("39_DemDistRep")), na.rm = TRUE)
+         ) |>
+  ungroup()
+
+polarization_df <- polarization_df |>
+  dplyr::rowwise() |>
+  dplyr::mutate(
+    "39_GiniRepDem" = 
+      Gini(dplyr::c_across(starts_with("39_RepDistDem")), na.rm = TRUE),
+    "39_MeanRepDem" = 
+      weighted.mean(w = c(1, 2, 3, 4, 5), dplyr::c_across(starts_with("39_RepDistDem")), na.rm = TRUE),
+    "39_GiniRepRep" = 
+      Gini(dplyr::c_across(starts_with("39_RepDistRep")), na.rm = TRUE),
+    "39_MeanRepRep" = 
+      weighted.mean(w = c(1, 2, 3, 4, 5), dplyr::c_across(starts_with("39_RepDistRep")), na.rm = TRUE)
+         ) |>
+  ungroup()
+
+#Topic 40
+
+# polarization_df <- polarization_df |>
+#   dplyr::rowwise() |>
+#   dplyr::mutate(
+#     "40_GiniDemDem" = 
+#       Gini(dplyr::c_across(starts_with("40_DemDistDem")), na.rm = TRUE),
+#     "40_MeanDemDem" = 
+#       weighted.mean(w = c(1, 2, 3, 4, 5), dplyr::c_across(starts_with("40_DemDistDem")), na.rm = TRUE),
+#     "40_GiniDemRep" = 
+#       Gini(dplyr::c_across(starts_with("40_DemDistRep")), na.rm = TRUE),
+#     "40_MeanDemRep" = 
+#       weighted.mean(w = c(1, 2, 3, 4, 5), dplyr::c_across(starts_with("40_DemDistRep")), na.rm = TRUE)
+#          ) |>
+#   ungroup()
+# 
+# polarization_df <- polarization_df |>
+#   dplyr::rowwise() |>
+#   dplyr::mutate(
+#     "40_GiniRepDem" = 
+#       Gini(dplyr::c_across(starts_with("40_RepDistDem")), na.rm = TRUE),
+#     "40_MeanRepDem" = 
+#       weighted.mean(w = c(1, 2, 3, 4, 5), dplyr::c_across(starts_with("40_RepDistDem")), na.rm = TRUE),
+#     "40_GiniRepRep" = 
+#       Gini(dplyr::c_across(starts_with("40_RepDistRep")), na.rm = TRUE),
+#     "40_MeanRepRep" = 
+#       weighted.mean(w = c(1, 2, 3, 4, 5), dplyr::c_across(starts_with("40_RepDistRep")), na.rm = TRUE)
+#          ) |>
+#   ungroup()
+```
+
+```{r}
+#| message: false
+#| warning: false
+#| echo: false
+#| results: "hide"
+
+#pivot data into long format
+polarization_long_df <- polarization_df |>
+  tidyr::pivot_longer(!c(ID:WeThey, Framing, Party),
+                      names_to = "Name",
+                      values_to = "DV")
+
+#join the topics dataframe to the main dataframe by topic number
+polarization_long_df <- polarization_long_df |> 
+  dplyr::mutate(Topic = as.numeric(substring(Name, 0, regexpr("_", Name) - 1))) |>
+  dplyr::mutate(Name = substring(Name, regexpr("_", Name) + 1)) 
+
+polarization_long_df <- polarization_long_df |>
+  dplyr::left_join(topics, by = "Topic")
+
+#rename Polarization to Pol
+names(polarization_long_df)[names(polarization_long_df) == "Polarization"] <- "Pol"
+
+#mutate all applicable fields to be numeric
+polarization_long_df <- polarization_long_df |>
+  dplyr::mutate(PartyID = as.numeric(PartyID),
+                AffilImp = as.numeric(AffilImp),
+                WeThey = as.numeric(WeThey),
+                DV = as.numeric(DV),
+                Party = as.numeric(Party),
+                Framing = as.numeric(Framing))
+
+polarization_long_df <- polarization_long_df |>
+  dplyr::mutate(Pol = factor(Pol))
+```
+
+```{r}
+#| message: false
+#| warning: false
+#| results: "hide"
+# For example, the model for responses to the `SelfOpinion` item is represented here
+
+#SelfOpinion
+Mod.SelfOpinion<-lmer(DV~Pol*Party*Framing+(1+Party|Topic)+(1+Pol|ID), data=polarization_long_df, subset=Name %in% c("SelfOpinionDem", "SelfOpinionRep"))
+summary(Mod.SelfOpinion)
+```
+
+```{r}
+#| message: false
+#| warning: false
+#| echo: false
+#| results: "hide"
+
+#Personal_1
+Mod.Personal_1 <-lmer(DV~Pol*Party*Framing+(1+Party|Topic)+(1+Pol|ID), data=polarization_long_df, subset=Name %in% c("PersonalDem_1", "PersonalRep_1"))
+summary(Mod.Personal_1)
+
+#Personal_2
+#strong predicted positive effects, no significant effects
+Mod.Personal_2 <-lmer(DV~Pol*Party*Framing+(1+Party|Topic)+(1+Pol|ID), data=polarization_long_df, subset=Name %in% c("PersonalDem_2", "PersonalRep_2"))
+summary(Mod.Personal_2)
+
+#Personal_3
+Mod.Personal_3 <-lmer(DV~Pol*Party*Framing+(1+Party|Topic)+(1+Pol|ID), data=polarization_long_df, subset=Name %in% c("PersonalDem_3", "PersonalRep_3"))
+summary(Mod.Personal_3)
+```
+
+```{r}
+#| message: false
+#| warning: false
+#| echo: false
+#| results: "hide"
+
+#DemPartyID
+Mod.DemPartyID <-lmer(DV~Pol*Party*Framing+(1+Party|Topic)+(1+Pol|ID), data=polarization_long_df, subset=Name %in% c("DemPartyIDDem", "DemPartyIDRep"))
+summary(Mod.DemPartyID)
+
+#RepPartyID
+Mod.RepPartyID <-lmer(DV~Pol*Party*Framing+(1+Party|Topic)+(1+Pol|ID), data=polarization_long_df, subset=Name %in% c("RepPartyIDDem", "RepPartyIDRep"))
+summary(Mod.RepPartyID)
+```
+
+```{r}
+#| message: false
+#| warning: false
+#| echo: false
+#| results: "hide"
+
+# Note: Because Democrats are only asked about how upset they would feel if a Democrat held a Republican opinion and vice-versa, it doesn't make sense to include "Party" in these models.
+
+#DemUpset
+Mod.DemUpset <-lmer(DV~Pol*Framing+(1+Party|Topic)+(1+Pol|ID), data=polarization_long_df, subset=Name %in% c("DemUpsetDem", "DemUpsetRep"))
+summary(Mod.DemUpset)
+
+#RepUpset
+Mod.RepUpset <-lmer(DV~Pol*Framing+(1+Party|Topic)+(1+Pol|ID), data=polarization_long_df, subset=Name %in% c("RepUpsetDem", "RepUpsetRep"))
+summary(Mod.RepUpset)
+```
+
+```{r}
+#| message: false
+#| warning: false
+#| echo: false
+#| results: "hide"
+
+#Thermometer_1
+Mod.Thermometer_1 <-lmer(DV~Pol*Party*Framing+(1+Party|Topic)+(1+Pol|ID), data=polarization_long_df, subset=Name %in% c("ThermometerDem_1", "ThermometerRep_1"))
+summary(Mod.Thermometer_1)
+```
+
+```{r}
+#| message: false
+#| warning: false
+#| echo: false
+#| results: "hide"
+
+#DemDist_1
+Mod.DemDist_1 <-lmer(DV~Pol*Party*Framing+(1+Party|Topic)+(1+Pol|ID), data=polarization_long_df, subset=Name %in% c("DemDistDem_1", "DemDistRep_1"))
+summary(Mod.DemDist_1)
+
+#DemDist_2
+Mod.DemDist_2 <-lmer(DV~Pol*Party*Framing+(1+Party|Topic)+(1+Pol|ID), data=polarization_long_df, subset=Name %in% c("DemDistDem_2", "DemDistRep_2"))
+summary(Mod.DemDist_2)
+
+#DemDist_3
+Mod.DemDist_3 <-lmer(DV~Pol*Party*Framing+(1+Party|Topic)+(1+Pol|ID), data=polarization_long_df, subset=Name %in% c("DemDistDem_3", "DemDistRep_3"))
+summary(Mod.DemDist_3)
+
+#DemDist_4
+Mod.DemDist_4 <-lmer(DV~Pol*Party*Framing+(1+Party|Topic)+(1+Pol|ID), data=polarization_long_df, subset=Name %in% c("DemDistDem_4", "DemDistRep_4"))
+summary(Mod.DemDist_4)
+
+#DemDist_5
+Mod.DemDist_5 <-lmer(DV~Pol*Party*Framing+(1+Party|Topic)+(1+Pol|ID), data=polarization_long_df, subset=Name %in% c("DemDistDem_5", "DemDistRep_5"))
+summary(Mod.DemDist_5)
+```
+
+```{r}
+#| message: false
+#| warning: false
+#| echo: false
+#| results: "hide"
+
+#RepDist_1
+Mod.RepDist_1 <-lmer(DV~Pol*Party*Framing+(1+Party|Topic)+(1+Pol|ID), data=polarization_long_df, subset=Name %in% c("RepDistDem_1", "RepDistRep_1"))
+summary(Mod.RepDist_1)
+
+#RepDist_2
+Mod.RepDist_2 <-lmer(DV~Pol*Party*Framing+(1+Party|Topic)+(1+Pol|ID), data=polarization_long_df, subset=Name %in% c("RepDistDem_2", "RepDistRep_2"))
+summary(Mod.RepDist_2)
+
+#RepDist_3
+Mod.RepDist_3 <-lmer(DV~Pol*Party*Framing+(1+Party|Topic)+(1+Pol|ID), data=polarization_long_df, subset=Name %in% c("RepDistDem_3", "RepDistRep_3"))
+summary(Mod.RepDist_3)
+
+#RepDist_4
+Mod.RepDist_4 <-lmer(DV~Pol*Party*Framing+(1+Party|Topic)+(1+Pol|ID), data=polarization_long_df, subset=Name %in% c("RepDistDem_4", "RepDistRep_4"))
+summary(Mod.RepDist_4)
+
+#RepDist_5
+Mod.RepDist_5 <-lmer(DV~Pol*Party*Framing+(1+Party|Topic)+(1+Pol|ID), data=polarization_long_df, subset=Name %in% c("RepDistDem_5", "RepDistRep_5"))
+summary(Mod.RepDist_5)
+```
+
+```{r}
+#| message: false
+#| warning: false
+#| echo: false
+#| results: "hide"
+
+#GiniDem
+Mod.GiniDem <-lmer(DV~Pol*Party*Framing+(1+Party|Topic)+(1+Pol|ID), data=polarization_long_df, subset=Name %in% c("GiniDemDem", "GiniDemRep"))
+summary(Mod.GiniDem)
+```
+
+```{r}
+#| message: false
+#| warning: false
+#| echo: false
+#| results: "hide"
+
+#MeanDem
+Mod.MeanDem <-lmer(DV~Pol*Party*Framing+(1+Party|Topic)+(1+Pol|ID), data=polarization_long_df, subset=Name %in% c("MeanDemDem", "MeanDemRep"))
+summary(Mod.MeanDem)
+```
+
+```{r}
+#| message: false
+#| warning: false
+#| echo: false
+#| results: "hide"
+
+#GiniRep
+Mod.GiniRep<-lmer(DV~Pol*Party*Framing+(1+Party|Topic)+(1+Pol|ID), data=polarization_long_df, subset=Name %in% c("GiniRepDem", "GiniRepRep"))
+summary(Mod.GiniRep)
+```
+
+```{r}
+#| message: false
+#| warning: false
+#| echo: false
+#| results: "hide"
+
+#MeanRep
+Mod.MeanRep <-lmer(DV~Pol*Party*Framing+(1+Party|Topic)+(1+Pol|ID), data=polarization_long_df, subset=Name %in% c("MeanRepDem", "MeanRepRep"))
+summary(Mod.MeanRep)
+```
+
+## Results
+
+As in the first pilot, we have included the most focal results in the paper. Full results and visualizations can be found in the supplement.
+
+**`SelfOpinion` Question text: "When it comes to lmfield1, some people believe that lmfield3. Other people, however, believe that lmfield4. How much do you agree or disagree that lmfield3"**
+
+> The contrasts of interest were those comparing individuals with the same `Party` and `Framing` but different `Pol`, which gave us 4 contrasts of interest. The **`Party` = Dem, `Framing` = Dem"** contrast was b = 0.555, t(54.0) = 3.004, p = .004. The **`Party` = Dem, `Framing` = Rep"** contrast was b = -0.623, t(40.1) = -3.837, p \< .001. The **"`Party` = Rep, `Framing` = Dem"** contrast was b = -0.741, t(39.2) = -3.812, p \< .001. The **`Party` = Rep, `Framing` = Rep"** contrast was b = 0.510, t(58.4) = 2.194, p = .032. These contrasts are all significant and in the expected direction, providing evidence that individuals agree with their own party's opinions/disagree with opposite party opinions significantly more for polarized topics than non-polarized topics.
+
+```{r}
+#| message: false
+#| warning: false
+#| echo: false
+
+# SelfOpinion
+# sjPlot::plot_model(Mod.SelfOpinion, title = "SelfOpinion", colors = c("black", "black"))
+sjPlot::plot_model(Mod.SelfOpinion, type = "pred", terms = c("Pol", "Party", "Framing"), title = "Polarized Issues Are More Divided By Party") +
+  labs(x = "Polarization Condition", y = "Agreement") +
+  scale_x_continuous(breaks = c(0, 1), labels = c("Non-polarized", "Polarized")) +
+  scale_color_manual(labels = c("Democrat", "Republican"), values = c("#083A90", "#DE0100")) +
+  theme(panel.spacing.x = unit(1, "cm")) +
+  facet_wrap(~ c("Pro-Democratic Framing", "Pro-Republican Framing"))
+SelfOpinionEmmeans <- emmeans::emmeans(Mod.SelfOpinion, specs = ~ Party:Pol:Framing)
+emmeans::contrast(SelfOpinionEmmeans, method = list(
+  "DemDem" = c(0, 0, 1, 0, 0, 0, 0, 0) - c(1, 0, 0, 0, 0, 0, 0, 0), # Party = Dem, Framing = Dem
+  "DemRep" = c(0, 0, 0, 0, 0, 0, 1, 0) - c(0, 0, 0, 0, 1, 0, 0, 0), # Party = Dem, Framing = Rep
+  "RepDem" = c(0, 0, 0, 1, 0, 0, 0, 0) - c(0, 1, 0, 0, 0, 0, 0, 0), # Party = Rep, Framing = Dem
+  "RepRep" = c(0, 0, 0, 0, 0, 0, 0, 1) - c(0, 0, 0, 0, 0, 1, 0, 0))) # Party = Rep, Framing = Rep
+# each contrast is "Pol = 1" minus "Pol = 0"
+```
+
+**Personal Questions text: `Personal_1` is "lmfield1 is important to me." `Personal_2` is "I am confident in my position on lmfield1." `Personal_3` is "there is a morally right and wrong position to hold about lmfield1."**
+
+> In all 3 of these questions, we observed asymmetries between Democrats and Republicans.
+
+> In general, polarized issues were not rated as significantly more important than non-polarized issues. The exception was that Democrats in the pro-Republican framing condition (`DemRep` contrast) rated polarized issues as more important than non-polarized issues with marginal significance (b = 1.01, t(13.5) = 2.20, p = .046).
+
+> We observed a similar pattern in confidence on issues, where the only significant contrast was Democrats in the pro-Republican framing holding that they would be more confident on polarized than non-polarized issues (b = 0.763, t(14.4) = 2.265, p = .039).
+
+> Democrats felt that there were morally right and wrong positions to hold about polarized issues than non-polarized issues in both the pro-Democratic framing (`DemDem` contrast; b = 0.592, t(23.4) = 2.15, p = .041) and the pro-Republican framing (`DemRep` contrast; b = 0.653, t(19.1) = 2.51, p = .021). By contrast, there were no significant differences for Republicans in either condition.
+
+```{r}
+#| message: false
+#| warning: false
+#| echo: false
+#| results: "hide"
+#| fig.keep: "none"
+
+#Personal_1
+# sjPlot::plot_model(Mod.Personal_1, title = "Personal_1", colors = c("black", "black"))
+sjPlot::plot_model(Mod.Personal_1, type = "pred", terms = c("Pol", "Party", "Framing"), title = "Generally, Polarized Issues Not Rated As Significantly More Important") +
+  labs(x = "Polarization Condition", y = "Issue Importance") +
+  scale_x_continuous(breaks = c(0, 1), labels = c("Non-polarized", "Polarized")) +
+  scale_color_manual(labels = c("Democrat", "Republican"), values = c("#083A90", "#DE0100")) +
+  theme(panel.spacing.x = unit(1, "cm")) +
+  facet_wrap(~ c("Pro-Democratic Framing", "Pro-Republican Framing"))
+Personal_1Emmeans <- emmeans::emmeans(Mod.Personal_1, specs = ~ Party:Pol:Framing)
+emmeans::contrast(Personal_1Emmeans, method = list(
+  "DemDem" = c(0, 0, 1, 0, 0, 0, 0, 0) - c(1, 0, 0, 0, 0, 0, 0, 0), # Party = Dem, Framing = Dem
+  "DemRep" = c(0, 0, 0, 0, 0, 0, 1, 0) - c(0, 0, 0, 0, 1, 0, 0, 0), # Party = Dem, Framing = Rep
+  "RepDem" = c(0, 0, 0, 1, 0, 0, 0, 0) - c(0, 1, 0, 0, 0, 0, 0, 0), # Party = Rep, Framing = Dem
+  "RepRep" = c(0, 0, 0, 0, 0, 0, 0, 1) - c(0, 0, 0, 0, 0, 1, 0, 0))) # Party = Rep, Framing = Rep
+# each contrast is "Pol = 1" minus "Pol = 0"
+```
+
+```{r}
+#| message: false
+#| warning: false
+#| echo: false
+#| results: "hide"
+#| fig.keep: "none"
+
+#Personal_2
+# sjPlot::plot_model(Mod.Personal_2, title = "Personal_2", colors = c("black", "black"))
+sjPlot::plot_model(Mod.Personal_2, type = "pred", terms = c("Pol", "Party", "Framing"), title = "Generally, Opinions on Polarized Issues Not Held With Significantly More Confidence") +
+  labs(x = "Polarization Condition", y = "Confidence") +
+  scale_x_continuous(breaks = c(0, 1), labels = c("Non-polarized", "Polarized")) +
+  scale_color_manual(labels = c("Democrat", "Republican"), values = c("#083A90", "#DE0100")) +
+  theme(panel.spacing.x = unit(1, "cm")) +
+  facet_wrap(~ c("Pro-Democratic Framing", "Pro-Republican Framing"))
+Personal_2Emmeans <- emmeans::emmeans(Mod.Personal_2, specs = ~ Party:Pol:Framing)
+emmeans::contrast(Personal_2Emmeans, method = list(
+  "DemDem" = c(0, 0, 1, 0, 0, 0, 0, 0) - c(1, 0, 0, 0, 0, 0, 0, 0), # Party = Dem, Framing = Dem
+  "DemRep" = c(0, 0, 0, 0, 0, 0, 1, 0) - c(0, 0, 0, 0, 1, 0, 0, 0), # Party = Dem, Framing = Rep
+  "RepDem" = c(0, 0, 0, 1, 0, 0, 0, 0) - c(0, 1, 0, 0, 0, 0, 0, 0), # Party = Rep, Framing = Dem
+  "RepRep" = c(0, 0, 0, 0, 0, 0, 0, 1) - c(0, 0, 0, 0, 0, 1, 0, 0))) # Party = Rep, Framing = Rep
+# each contrast is "Pol = 1" minus "Pol = 0"
+```
+
+```{r}
+#| message: false
+#| warning: false
+#| echo: false
+#| results: "hide"
+#| fig.keep: "none"
+
+#Personal_3
+# sjPlot::plot_model(Mod.Personal_3, title = "Personal_3", colors = c("black", "black"))
+sjPlot::plot_model(Mod.Personal_3, type = "pred", terms = c("Pol", "Party", "Framing"), title = "Democrats But Not Republicans Have Greater Moralization of Polarized Issues") +
+  labs(x = "Polarization Condition", y = "Moral Objectivism") +
+  scale_x_continuous(breaks = c(0, 1), labels = c("Non-polarized", "Polarized")) +
+  scale_color_manual(labels = c("Democrat", "Republican"), values = c("#083A90", "#DE0100")) +
+  theme(panel.spacing.x = unit(1, "cm")) +
+  facet_wrap(~ c("Pro-Democratic Framing", "Pro-Republican Framing"))
+Personal_3Emmeans <- emmeans::emmeans(Mod.Personal_3, specs = ~ Party:Pol:Framing)
+emmeans::contrast(Personal_3Emmeans, method = list(
+  "DemDem" = c(0, 0, 1, 0, 0, 0, 0, 0) - c(1, 0, 0, 0, 0, 0, 0, 0), # Party = Dem, Framing = Dem
+  "DemRep" = c(0, 0, 0, 0, 0, 0, 1, 0) - c(0, 0, 0, 0, 1, 0, 0, 0), # Party = Dem, Framing = Rep
+  "RepDem" = c(0, 0, 0, 1, 0, 0, 0, 0) - c(0, 1, 0, 0, 0, 0, 0, 0), # Party = Rep, Framing = Dem
+  "RepRep" = c(0, 0, 0, 0, 0, 0, 0, 1) - c(0, 0, 0, 0, 0, 1, 0, 0))) # Party = Rep, Framing = Rep
+# each contrast is "Pol = 1" minus "Pol = 0"
+```
+
+**`DemPartyID` and `RepPartyID` Questions: "Suppose you meet a person for the first time. If you learned that this person supported \[lmfield3/lmfield2\], how confident would you be about their support for the \[Democratic/Republican\] Party?"**
+
+> There are some differences between `DemPartyID` and `RepPartyID` results. Regarding `DemPartyID`, in the pro-Democratic `Framing` condition, both Democrats (b = 1.243, t(52.1) = 7.188, p \< .001) and Republicans (b = 1.258, t(32.3) = 6.248, p \< .001) were more confident about an individual's identification as a Democrat given they held a Democratic position on a polarized topic vs. a non-polarized topic. However, there were no significant contrasts in the pro-Republican `Framing` condition. Regarding `RepPartyID`, in the pro-Republican `Framing` condition, both Democrats (b = 1.443, t(53.8) = 11.158, p \< .001) and Republicans (b = 1.229, t(64.5) = 6.176, p \< .001) were more confident about an individual's identification as a Republican given they held a Republican position on a polarized topic vs. a non-polarized topic. Additionally, **unlike in the DemPartyID condition**, in the pro-Democrat `Framing` condition, both Democrats (b = -0.727, t(67.4) = -4.865, p \< .001) and Republicans (b = -0.459, t(45.1) = -2.756, p = .008) were also significantly *less* confident about an individual's identification as a Republican given they held a Democratic position on a polarized topic vs. a non-polarized topic.
+
+```{r}
+#| message: false
+#| warning: false
+#| echo: false
+
+#DemPartyID
+# sjPlot::plot_model(Mod.DemPartyID, title = "DemPartyID", colors = c("black", "black"))
+sjPlot::plot_model(Mod.DemPartyID, type = "pred", terms = c("Pol", "Party", "Framing"), title = "Democrats and Republicans More Confident Someone is Democrat \nGiven Pro-Democrat Position On Polarized Issue") +
+  labs(x = "Polarization Condition", y = "Confidence (Democratic)") +
+  scale_x_continuous(breaks = c(0, 1), labels = c("Non-polarized", "Polarized")) +
+  scale_color_manual(labels = c("Democrat", "Republican"), values = c("#083A90", "#DE0100")) +
+  theme(panel.spacing.x = unit(1, "cm")) +
+  facet_wrap(~ c("Pro-Democratic Framing", "Pro-Republican Framing"))
+DemPartyIDEmmeans <- emmeans::emmeans(Mod.DemPartyID, specs = ~ Party:Pol:Framing)
+emmeans::contrast(DemPartyIDEmmeans, method = list(
+  "DemDem" = c(0, 0, 1, 0, 0, 0, 0, 0) - c(1, 0, 0, 0, 0, 0, 0, 0), # Party = Dem, Framing = Dem
+  "DemRep" = c(0, 0, 0, 0, 0, 0, 1, 0) - c(0, 0, 0, 0, 1, 0, 0, 0), # Party = Dem, Framing = Rep
+  "RepDem" = c(0, 0, 0, 1, 0, 0, 0, 0) - c(0, 1, 0, 0, 0, 0, 0, 0), # Party = Rep, Framing = Dem
+  "RepRep" = c(0, 0, 0, 0, 0, 0, 0, 1) - c(0, 0, 0, 0, 0, 1, 0, 0))) # Party = Rep, Framing = Rep
+# each contrast is "Pol = 1" minus "Pol = 0"
+```
+
+```{r}
+#| message: false
+#| warning: false
+#| echo: false
+
+#RepPartyID
+# sjPlot::plot_model(Mod.RepPartyID, title = "RepPartyID", colors = c("black", "black"))
+sjPlot::plot_model(Mod.RepPartyID, type = "pred", terms = c("Pol", "Party", "Framing"), title = "Democrats and Republicans More Confident Someone is Republican \nGiven Pro-Republican Position On Polarized Issue") +
+  labs(x = "Polarization Condition", y = "Confidence (Republican)") +
+  scale_x_continuous(breaks = c(0, 1), labels = c("Non-polarized", "Polarized")) +
+  scale_color_manual(labels = c("Democrat", "Republican"), values = c("#083A90", "#DE0100")) +
+  theme(panel.spacing.x = unit(1, "cm")) +
+  facet_wrap(~ c("Pro-Democratic Framing", "Pro-Republican Framing"))
+RepPartyIDEmmeans <- emmeans::emmeans(Mod.RepPartyID, specs = ~ Party:Pol:Framing)
+emmeans::contrast(RepPartyIDEmmeans, method = list(
+  "DemDem" = c(0, 0, 1, 0, 0, 0, 0, 0) - c(1, 0, 0, 0, 0, 0, 0, 0), # Party = Dem, Framing = Dem
+  "DemRep" = c(0, 0, 0, 0, 0, 0, 1, 0) - c(0, 0, 0, 0, 1, 0, 0, 0), # Party = Dem, Framing = Rep
+  "RepDem" = c(0, 0, 0, 1, 0, 0, 0, 0) - c(0, 1, 0, 0, 0, 0, 0, 0), # Party = Rep, Framing = Dem
+  "RepRep" = c(0, 0, 0, 0, 0, 0, 0, 1) - c(0, 0, 0, 0, 0, 1, 0, 0))) # Party = Rep, Framing = Rep
+# each contrast is "Pol = 1" minus "Pol = 0"
+```
+
+**`DemUpset` and `RepUpset` questions: "Suppose you meet a person for the first time. If you learned that this person supported \[lmfield3/lmfield2\], and claimed to be a \[Democrat/Republican\], how upset would you be about their political identification?"**
+
+> In `DemUpset`, Democrats were significantly more upset in reaction to a hypothetical person holding a Republican stance and claiming to be a Democrat on a polarized topic than on a non-polarized topic ("Rep" contrast; b = 0.627, t(26.3) = 3.474, p = .002). Likewise, in `RepUpset`, Republicans were significantly more upset in reaction to a hypothetical person holding a Democratic stance and claiming to be a Republican on a polarized topic than on a non-polarized topic ("Dem" contrast; b = 0.413, t(31.3) = 2.620, p = .01). There are also significant interactions between `Pol` and `Framing` for both `DemUpset` (b = .774, t(59.0) = 4.103, p < .001) and `RepUpset` (b = -0.698, t(38.0) = -3.035, p = .004). This supports the hypothesis that individuals are more upset when others support an other-party stance on an issue but claim to be of the same party when the issue is polarized than when it is not polarized. However, in `RepUpset`, Republicans were not significantly more upset at individuals who favored Democratic positions on polarized issues than those who favored Republican positions on polarized issues (b = -0.289, t(38.0) = -1.271, p = .212), which is not in line with our hypothesis.
+
+```{r}
+#| message: false
+#| warning: false
+#| echo: false
+
+#DemUpset
+# sjPlot::plot_model(Mod.DemUpset, title = "DemUpset", colors = c("black", "black"))
+sjPlot::plot_model(Mod.DemUpset, type = "pred", terms = c("Pol", "Framing"), title = "Democrats More Upset When Others Identify as Democrats But Hold Republican Opinion", grid = TRUE) +
+  labs(x = "", y = "Upset Level") +
+  scale_x_continuous(breaks = c(0, 1), labels = c("Non-polarized", "Polarized")) +
+  scale_color_manual(labels = c("Democrat", "Republican"), values = c("#083A90", "#083A90")) +
+  theme(panel.spacing.x = unit(1, "cm")) +
+  facet_wrap(~ c("Pro-Democratic Framing", "Pro-Republican Framing"))
+DemUpsetEmmeans <- emmeans::emmeans(Mod.DemUpset, specs = ~ Pol:Framing)
+emmeans::contrast(DemUpsetEmmeans, method = list(
+  "Dem" = c(0, 1, 0, 0) - c(1, 0, 0, 0), # Framing = Dem
+  "Rep" = c(0, 0, 0, 1) - c(0, 0, 1, 0), # Framing = Rep
+  "NonPol" = c(0, 0, 1, 0) - c(1, 0, 0, 0), # Non-polarized
+  "Pol" = c(0, 0, 0, 1) - c(0, 1, 0, 0))) # Polarized
+# contrasts are "Pol = 1" minus "Pol = 0" and "Republican" minus "Democrat"
+```
+
+```{r}
+#| message: false
+#| warning: false
+#| echo: false
+
+#RepUpset
+# sjPlot::plot_model(Mod.RepUpset, title = "RepUpset", colors = c("black", "black"))
+sjPlot::plot_model(Mod.RepUpset, type = "pred", terms = c("Pol", "Framing"), title = "Republicans More Upset When Others Identify as Republicans But Hold Democrat Opinion", grid = TRUE) +
+  labs(x = "Polarization Condition", y = "Upset Level") +
+  scale_x_continuous(breaks = c(0, 1), labels = c("Non-polarized", "Polarized")) +
+  scale_color_manual(labels = c("Democrat", "Republican"), values = c("#DE0100", "#DE0100")) +
+  theme(panel.spacing.x = unit(1, "cm")) +
+  facet_wrap(~ c("Pro-Democratic Framing", "Pro-Republican Framing"))
+RepUpsetEmmeans <- emmeans::emmeans(Mod.RepUpset, specs = ~ Pol:Framing)
+emmeans::contrast(RepUpsetEmmeans, method = list(
+  "Dem" = c(0, 1, 0, 0) - c(1, 0, 0, 0), # Framing = Dem
+  "Rep" = c(0, 0, 0, 1) - c(0, 0, 1, 0), # Framing = Rep
+  "NonPol" = c(0, 0, 1, 0) - c(1, 0, 0, 0), # Non-polarized
+  "Pol" = c(0, 0, 0, 1) - c(0, 1, 0, 0))) # Polarized
+# contrasts are "Pol = 1" minus "Pol = 0" and "Republican" minus "Democrat
+```
+
+**`Thermometer` Question: "Suppose you meet a person for the first time. If you learned that this person supported \[lmfield3/lmfield2\], how would you feel about them? Ratings between 50 degrees and 100 degrees mean that you feel favorable and warm toward them. Ratings between 0 degrees and 50 degrees mean that you don’t feel favorable and that you don’t care too much for them. You would rate them at the 50 degrees mark if you don’t feel particularly warm or cold toward them."**
+
+> Democrats felt significantly warmer towards someone who held a Democratic position on a polarized vs. non-polarized issue (b = 12.51, t(51.8) = 3.820, p \< .001) while they felt significantly cooler towards someone who held a Republican position on a polarized vs. non-polarized issue (b = -9.48, t(38.6) = -3.245, p = .002). Republicans felt significantly cooler towards someone who held a Democratic position on a polarized vs. non-polarized issue (b = -10.34, t(35.1) = -2.850, p = .007) while they felt significantly warmer towards someone who held a Republican position on a polarized vs. non-polarized issue (b = 8.59, t(52.4) = 2.038, p = .047; note that the significance is relatively marginal). This is in line with our hypotheses.
+
+```{r}
+#| message: false
+#| warning: false
+#| echo: false
+
+# Thermometer_1
+# sjPlot::plot_model(Mod.Thermometer_1, colors = c("black", "black"))
+sjPlot::plot_model(Mod.Thermometer_1, type = "pred", terms = c("Pol", "Party", "Framing"), title = "Polarized Issues Associated With Greater Shifts in Interpersonal Warmth") +
+  labs(x = "Polarization Condition", y = "Interpersonal Warmth") +
+  scale_x_continuous(breaks = c(0, 1), labels = c("Non-polarized", "Polarized")) +
+  scale_color_manual(labels = c("Democrat", "Republican"), values = c("#083A90", "#DE0100")) +
+  theme(panel.spacing.x = unit(1, "cm")) +
+  facet_wrap(~ c("Pro-Democratic Framing", "Pro-Republican Framing"))
+ThermometerEmmeans <- emmeans::emmeans(Mod.Thermometer_1, specs = ~ Party:Pol:Framing)
+emmeans::contrast(ThermometerEmmeans, method = list(
+  "DemDem" = c(0, 0, 1, 0, 0, 0, 0, 0) - c(1, 0, 0, 0, 0, 0, 0, 0), # Party = Dem, Framing = Dem
+  "DemRep" = c(0, 0, 0, 0, 0, 0, 1, 0) - c(0, 0, 0, 0, 1, 0, 0, 0), # Party = Dem, Framing = Rep
+  "RepDem" = c(0, 0, 0, 1, 0, 0, 0, 0) - c(0, 1, 0, 0, 0, 0, 0, 0), # Party = Rep, Framing = Dem
+  "RepRep" = c(0, 0, 0, 0, 0, 0, 0, 1) - c(0, 0, 0, 0, 0, 1, 0, 0))) # Party = Rep, Framing = Rep
+# each contrast is "Pol = 1" minus "Pol = 0"
+```
+
+**`GiniDem`, `MeanDem`, `GiniRep`, and `MeanRep` are all statistics based on the `DemDist` and `RepDist` items, drawn from the two versions of this question:**
+
+**"If 20 \[Democrats/Republicans\] were asked their opinion about \[lmfield3/lmfield2\], how do you think each would respond? Put a number next to each option to indicate how many of these 20 people you think would agree or disagree that lmfield3. Remember that the total must add up to 20."**
+
+The gini statistics measure the inequality of binning (e.g., highest gini indicates all 20 people were placed in one bin, lowest gini indicates all bins were assigned equal number of people). The mean statistics indicate the average bin chosen for \[Democrats/Republicans\].
+
+> There's partial but not complete agreement with what we hypothesized. Though no results run explicitly counter to our hypotheses, it also isn't possible to generate a theoretical model which explains these findings.
+
+```{r}
+#| message: false
+#| warning: false
+#| echo: false
+
+#GiniDem
+# sjPlot::plot_model(Mod.GiniDem, title = "GiniDem", colors = c("black", "black"))
+sjPlot::plot_model(Mod.GiniDem, type = "pred", terms = c("Pol", "Party", "Framing"), title = "No Clear Pattern of Perceived Diversity of Democratic Opinions on Polarized vs. Non-Polarized Issues")  +
+  labs(x = "Polarization Condition", y = "Gini") +
+  scale_x_continuous(breaks = c(0, 1), labels = c("Non-polarized", "Polarized")) +
+  scale_color_manual(labels = c("Democrat", "Republican"), values = c("#083A90", "#DE0100")) +
+  theme(panel.spacing.x = unit(1, "cm")) +
+  facet_wrap(~ c("Pro-Democratic Framing", "Pro-Republican Framing"))
+GiniDemEmmeans <- emmeans::emmeans(Mod.GiniDem, specs = ~ Party:Pol:Framing)
+emmeans::contrast(GiniDemEmmeans, method = list(
+  "DemDem" = c(0, 0, 1, 0, 0, 0, 0, 0) - c(1, 0, 0, 0, 0, 0, 0, 0), # Party = Dem, Framing = Dem
+  "DemRep" = c(0, 0, 0, 0, 0, 0, 1, 0) - c(0, 0, 0, 0, 1, 0, 0, 0), # Party = Dem, Framing = Rep
+  "RepDem" = c(0, 0, 0, 1, 0, 0, 0, 0) - c(0, 1, 0, 0, 0, 0, 0, 0), # Party = Rep, Framing = Dem
+  "RepRep" = c(0, 0, 0, 0, 0, 0, 0, 1) - c(0, 0, 0, 0, 0, 1, 0, 0))) # Party = Rep, Framing = Rep
+# each contrast is "Pol = 1" minus "Pol = 0"
+emmeans::contrast(GiniDemEmmeans, method = list(
+  "DemInteraction" = (c(0, 0, 0, 1, 0, 0, 0, 0) - c(0, 1, 0, 0, 0, 0, 0, 0)) -
+                     (c(0, 0, 1, 0, 0, 0, 0, 0) - c(1, 0, 0, 0, 0, 0, 0, 0)), # Democratic Framing Interaction
+  "RepInteraction" = (c(0, 0, 0, 0, 0, 0, 0, 1) - c(0, 0, 0, 0, 0, 1, 0, 0)) -
+                     (c(0, 0, 0, 0, 0, 0, 1, 0) - c(0, 0, 0, 0, 1, 0, 0, 0)))) # Republican Framing Interaction
+```
+
+> There was no significant interaction in either framing condition, suggesting no overall diffeerences between Democrats and Republicans regarding the effect of issue polarization on ratings of Democratic diversity of opinion on an issue.
+
+```{r}
+#| message: false
+#| warning: false
+#| echo: false
+#| results: "hide"
+#| fig.keep: "none"
+
+#MeanDem
+# sjPlot::plot_model(Mod.MeanDem, title = "MeanDem", colors = c("black", "black"))
+sjPlot::plot_model(Mod.MeanDem, type = "pred", terms = c("Pol", "Party", "Framing"), title = "MeanDem") +
+  labs(x = "Polarization Condition", y = "Mean Estimate") +
+  scale_x_continuous(breaks = c(0, 1), labels = c("Non-polarized", "Polarized")) +
+  scale_color_manual(labels = c("Democrat", "Republican"), values = c("#083A90", "#DE0100")) +
+  theme(panel.spacing.x = unit(1, "cm")) +
+  facet_wrap(~ c("Pro-Democratic Framing", "Pro-Republican Framing"))
+MeanDemEmmeans <- emmeans::emmeans(Mod.MeanDem, specs = ~ Party:Pol:Framing)
+emmeans::contrast(MeanDemEmmeans, method = list(
+  "DemDem" = c(0, 0, 1, 0, 0, 0, 0, 0) - c(1, 0, 0, 0, 0, 0, 0, 0), # Party = Dem, Framing = Dem
+  "DemRep" = c(0, 0, 0, 0, 0, 0, 1, 0) - c(0, 0, 0, 0, 1, 0, 0, 0), # Party = Dem, Framing = Rep
+  "RepDem" = c(0, 0, 0, 1, 0, 0, 0, 0) - c(0, 1, 0, 0, 0, 0, 0, 0), # Party = Rep, Framing = Dem
+  "RepRep" = c(0, 0, 0, 0, 0, 0, 0, 1) - c(0, 0, 0, 0, 0, 1, 0, 0))) # Party = Rep, Framing = Rep
+# each contrast is "Pol = 1" minus "Pol = 0"
+```
+
+> There was no significant interaction in the pro-Democratic framing condition. There was a significant interaction in pro-Republican framing condition (`RepInteraction` contrast; b = -0.126, t(78.9) = -2.694, p = .009), suggesting that the difference of Democrats' ratings of diversity of opinions among Republicans on polarized issues vs. non-polarized issues is significantly greater than the difference of Republicans' ratings of diversity of opinions among Republicans on polarized issues vs. non-polarized issues in the expected direction.
+
+```{r}
+#| message: false
+#| warning: false
+#| echo: false
+
+#GiniRep
+# sjPlot::plot_model(Mod.GiniRep, title = "GiniRep", colors = c("black", "black"))
+sjPlot::plot_model(Mod.GiniRep, type = "pred", terms = c("Pol", "Party", "Framing"), title = "No Clear Pattern of Perceived Diversity of Democratic Opinions on Polarized vs. Non-Polarized Issues") +
+  labs(x = "Polarization Condition", y = "Gini") +
+  scale_x_continuous(breaks = c(0, 1), labels = c("Non-polarized", "Polarized")) +
+  scale_color_manual(labels = c("Democrat", "Republican"), values = c("#083A90", "#DE0100")) +
+  theme(panel.spacing.x = unit(1, "cm")) +
+  facet_wrap(~ c("Pro-Democratic Framing", "Pro-Republican Framing"))
+GiniRepEmmeans <- emmeans::emmeans(Mod.GiniRep, specs = ~ Party:Pol:Framing)
+emmeans::contrast(GiniRepEmmeans, method = list(
+  "DemDem" = c(0, 0, 1, 0, 0, 0, 0, 0) - c(1, 0, 0, 0, 0, 0, 0, 0), # Party = Dem, Framing = Dem
+  "DemRep" = c(0, 0, 0, 0, 0, 0, 1, 0) - c(0, 0, 0, 0, 1, 0, 0, 0), # Party = Dem, Framing = Rep
+  "RepDem" = c(0, 0, 0, 1, 0, 0, 0, 0) - c(0, 1, 0, 0, 0, 0, 0, 0), # Party = Rep, Framing = Dem
+  "RepRep" = c(0, 0, 0, 0, 0, 0, 0, 1) - c(0, 0, 0, 0, 0, 1, 0, 0))) # Party = Rep, Framing = Rep
+# each contrast is "Pol = 1" minus "Pol = 0"
+emmeans::contrast(GiniRepEmmeans, method = list(
+  "DemInteraction" = (c(0, 0, 0, 1, 0, 0, 0, 0) - c(0, 1, 0, 0, 0, 0, 0, 0)) -
+                     (c(0, 0, 1, 0, 0, 0, 0, 0) - c(1, 0, 0, 0, 0, 0, 0, 0)), # Democratic Framing Interaction
+  "RepInteraction" = (c(0, 0, 0, 0, 0, 0, 0, 1) - c(0, 0, 0, 0, 0, 1, 0, 0)) -
+                     (c(0, 0, 0, 0, 0, 0, 1, 0) - c(0, 0, 0, 0, 1, 0, 0, 0)))) # Republican Framing Interaction
+```
+
+> Democrats in both the Democratic framing (DemDem contrast; b = 0.074, t(55.6) = 2.088, p = .0414; note that this is marginally significant) and the Republican framing (DemRep contrast; b = 0.138, t(42.5) = 4.317, p \< .001) thought there were significantly *more* homogeneous opinions within Republicans on polarized vs. non-polarized topics.
+
+```{r}
+#| message: false
+#| warning: false
+#| echo: false
+#| results: "hide"
+#| fig.keep: "none"
+
+#MeanRep
+# sjPlot::plot_model(Mod.MeanRep, title = "MeanRep", colors = c("black", "black"))
+sjPlot::plot_model(Mod.MeanRep, type = "pred", terms = c("Pol", "Party", "Framing"), title = "MeanRep") +
+  labs(x = "Polarization Condition", y = "Mean Estimate") +
+  scale_x_continuous(breaks = c(0, 1), labels = c("Non-polarized", "Polarized")) +
+  scale_color_manual(labels = c("Democrat", "Republican"), values = c("#083A90", "#DE0100")) +
+  theme(panel.spacing.x = unit(1, "cm")) +
+  facet_wrap(~ c("Pro-Democratic Framing", "Pro-Republican Framing"))
+MeanRepEmmeans <- emmeans::emmeans(Mod.MeanRep, specs = ~ Party:Pol:Framing)
+emmeans::contrast(MeanRepEmmeans, method = list(
+  "DemDem" = c(0, 0, 1, 0, 0, 0, 0, 0) - c(1, 0, 0, 0, 0, 0, 0, 0), # Party = Dem, Framing = Dem
+  "DemRep" = c(0, 0, 0, 0, 0, 0, 1, 0) - c(0, 0, 0, 0, 1, 0, 0, 0), # Party = Dem, Framing = Rep
+  "RepDem" = c(0, 0, 0, 1, 0, 0, 0, 0) - c(0, 1, 0, 0, 0, 0, 0, 0), # Party = Rep, Framing = Dem
+  "RepRep" = c(0, 0, 0, 0, 0, 0, 0, 1) - c(0, 0, 0, 0, 0, 1, 0, 0))) # Party = Rep, Framing = Rep
+# each contrast is "Pol = 1" minus "Pol = 0"
+```
+
+> In the Democratic framing, both Democrats (DemDem contrast; b = -1.478, t(63.9) = -5.949, p \< .001) and Republicans (RepDem contrast; b = -1.55, t(66.3) = -4.647, p \< .001) thought Republicans had significantly lower mean agreement on polarized vs. non-polarized topics.
+
+## Discussion
+
+Adding `Framing` to the model does seem to have clarified the results for some items but not all. The results for `SelfOpinion` and `Thermometer` were the most clear and in line with hypotheses, while the results for `DemUpset`/`RepUpset` and `DemPartyID`/`RepPartyID` were mostly in line with hypotheses. However, the items measuring the homogeneity and mean of participants' ratings of 20 hypothetical partisans still returned mixed results not interpretable as supporting our hypotheses, and adding `Framing` did not result in more significance regarding the `Personal` items.
+
+# Conclusion and Future Directions
+
+As expected, we found that polarized issues are associated with greater disagreement by party (`SelfOpinion`); that is, greater literal polarization. We also found that on polarized issues, a person's opinion is seen as more diagnostic of party identity (`DemPartyID`/`RepPartyID`), is more upsetting if it counters the party line (`DemUpset`/`RepUpset`), and has a greater effect on feelings toward that person (`Thermometer`).
+
+Across both studies, the `SelfOpinion` and `Thermometer` items consistently and unambiguously conformed to our hypotheses, suggesting they are good indices of political polarization at the issue level. These items capture two theoretically important aspects of issue-level polarization: the individual's position on the issue itself and the individual's feelings towards others based on their issue stance (Dias & Lelkes, 2022) which potentially signals partisan identity (Mason, 2015). These two items may thus be used to determine whether an issue is polarized on the issue level, both in absolute terms and in comparison to other issues.
+
+Importantly, the results did not support our hypotheses that polarized issues would be characterized by greater importance, position confidence, or moralization. Our results regarding importance are compatible with the results of Dias and Lelkes (2022), which demonstrated that among the polarized and non-polarized issues they examined, there was no strong relationship between polarization and perceived importance; thus, while highly polarized issues tend to be rated as highly important, not all highly important issues are highly polarized. This suggests it may be fruitful to investigate how and why important issues change in polarization over time.
+
+These findings may inform future research which aims to understand what causes the polarization of an issue to change across time. While there are many examples of issues which have become more polarized over time, there also exist formerly polarized issues which are much less polarized today. This suggests the possibility that the right circumstances or interventions can depolarize topics, creating more space for civil deliberation and allowing public attention to be shifted to other important topics.
